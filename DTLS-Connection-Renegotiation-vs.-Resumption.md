@@ -54,7 +54,13 @@ The whole procedure will be performed for each stop/start (hibernation) cycle.
 
 ### Client behind NAT Firewall
 
-This is not supported yet since Scandium (currently) has no means for determining whether its public IP address/port has changed. This might be done using e.g. STUN ...
+This is not explicitly supported by Scandium yet because we currently only compare the IP address of the local network interface Scandium has bound to with the previous one (see *Hibernation* use case).
+
+However, client code (at the application layer) can invoke `DTLSConnector.forceResumeSessionFor()` to indicate to Scandium that the public IP address/port has changed. Scandium will then start an abbreviated handshake with the server the next time the connection is used in the same way as described in the *Hibernation* use case.
+
+As an example how this could like like consider a device managed using LWM2M that is on a private network behind a NAT firewall. In this case the device should use LWM2M's *queued mode* to have the server buffer messages targeted at the device until the device re-connects with the server. Additionally, the device should use `DTLSConnector.forceResumeSessionFor()` each time it wakes up.
+
+In the future Scandium may be able to support this use case natively by using e.g. STUN to determine whether the client's public IP address/port has changed.
 
 ### Server Crash
 
