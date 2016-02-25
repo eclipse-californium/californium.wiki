@@ -3,12 +3,30 @@ It turns out that the [TLS 1.2](http://tools.ietf.org/html/rfc5246) and [DTLS 1.
 
 # Terminology
 
-The (D)TLS spec does not explicitly define the term *Connection*. However, for this discussion it is important to have a common understanding of what is meant by it.
+The [glossary of the TLS 1.2 spec](http://tools.ietf.org/html/rfc5246#appendix-B) uses the following definitions of the terms *Connection* and *Session* respectively:
 
-We use the term *Connection* to refer to an established communication channel between a DTLS client and a DTLS server. This channel is characterized by
-* the client's IP address and port used for communicating with the server
+> A connection is a transport (in the OSI layering model definition)
+> that provides a suitable type of service.  For TLS, such
+> connections are peer-to-peer relationships.  The connections are
+> transient.  Every connection is associated with one session.
+
+and 
+
+> A TLS session is an association between a client and a server.
+> Sessions are created by the handshake protocol.  Sessions define a
+> set of cryptographic security parameters that can be shared among
+> multiple connections.  Sessions are used to avoid the expensive
+> negotiation of new security parameters for each connection.
+
+DTLS re-uses these definitions, i.e. a DTLS session has the same semantics as defined for a TLS session and a DTLS connection has the same meaning as a TLS connection.
+
+Scandium uniquely identifies each connection by means of
+* the client's IP address and port used for communicating with the server and
 * the server's IP address and port used for communicating with the client
-* the security parameters used for encrypting the data exchanged between the client and server.
+
+In particular this means that no two connections managed by Scandium can have the same values for these four parameters. When a client tries to start a handshake using an IP address and port that is already used in an existing connection, Scandium follows the [cookie exchange protocol described in the DTLS 1.2 spec](http://tools.ietf.org/html/rfc6347#section-4.2.1) to verify the client's ability to respond to messages sent to that IP address/port. If the verification is successful Scandium terminates the existing connection and starts a new handshake to negotiate a new session and establish a new connection with the client.
+
+*NOTE* Scandium currently does not support the sharing of sessions between connections. This implies that a client cannot create an additional connection to a server using an abbreviated handshake based on an existing session. However, a client can create an additional connection using the same IP address with a different port number doing a full handshake.
 
 # Use Cases
 
