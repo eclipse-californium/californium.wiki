@@ -4,7 +4,7 @@
 
 For DTLS 1.2 it's essential, that records are encoded and decoded with connection keys negotiated during the handshake. Those keys are associated with the peer's IP endpoint, the source ip-address and port. That works well, if the network is fully controlled and static. In the NATed internet, it is an impossible task. Usually that association is only valid for a couple of seconds (e.g. 30-180s) without exchanging records. In longer quite periods that association gets lost. As consequences a new handshake is required. Even a short resumption handshake is often more than the effective payload.
 
-One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It defines a to use a connection id instead of the IP endpoint to associate the negotiated keys. With that, DTLS 1.2 works now even in the NATed internet great!
+One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It defines to use a connection id instead of the IP endpoint to associate the negotiated keys. With that, DTLS 1.2 works now even in the NATed internet great!
 
 And the connection ID offers even more: the base to build a "stateless load-balancer". Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-)-
 
