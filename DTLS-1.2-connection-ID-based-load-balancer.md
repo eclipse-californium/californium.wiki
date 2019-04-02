@@ -79,13 +79,13 @@ That assumes, that your node is in subnet "192.168.178.0/24", and your load-bala
 > 
 > #some cmd to list the states and see, what's going on
 > #statistic:
-> #   iptables -t nat -L -nvx
+> #iptables -t nat -L -nvx
 > #reset statistics: 
-> #   iptables -t nat -Z
+> #iptables -t nat -Z
 > #dump connection tracking of iptables: 
-> #   conntrack -L
+> #conntrack -L
 > #dump connections in ipvs: 
-> #   ipvsadm -L -n
+> #ipvsadm -L -n
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
