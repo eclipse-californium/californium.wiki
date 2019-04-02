@@ -44,64 +44,70 @@ DTLS_CONNECTION_ID_NODE=2
 
 ### Prepare the load-balancer
 
-> #! /bin/sh
-> 
-> if [ -z "$1" ]  ; then
->     INTERFACE_IN=
-> else 
->     INTERFACE_IN="-i $1"
-> fi
-> 
-> LOADBA_IP=192.168.178.118
-> NODE_1_IP=192.168.178.123
-> NODE_2_IP=192.168.178.124
-> 
-> echo "Create IP LVS"
-> ipvsadm -D -u ${LOADBA_IP}:5683
-> ipvsadm -D -u ${LOADBA_IP}:5684
-> 
-> echo "Create IP LVS 5683"
-> ipvsadm -A -u ${LOADBA_IP}:5683 -s rr
-> ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_1_IP} -m
-> ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_2_IP} -m
-> 
-> echo "Create IP LVS 5684"
-> ipvsadm -A -u ${LOADBA_IP}:5684 -s rr
-> ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_1_IP} -m
-> ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_2_IP} -m
-> 
-> #NAT LB using DTLS 1.2 cid
-> #IPv4 layer, RFC 791, minimum 20 bytes, use IHL to calculate the effective size
-> #IPv6 layer, RFC 2460, "next header" => currently not supported :-)  
-> #UDP layer, RFC 768, 8 bytes
-> #DTLS 1.2 header first 3 bytes "19 fe fd" for TLS12_CID
-> #DTLS 1.2 header with cid 3 + 2 + 6
-> echo "Create DTLS_NAT"
-> iptables -t nat -N DTLS_NAT
-> echo "Prepare DTLS_NAT"
-> iptables -t nat -F DTLS_NAT
-> #cid 1 => NODE_1_IP
-> iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=1" -j DNAT --to-destination ${NODE_1_IP}
-> #cid 2 => NODE_2_IP
-> iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=2" -j DNAT --to-destination ${NODE_2_IP}
-> 
-> echo "Remove PREROUTING to DTLS NAT $1"
-> iptables -t nat -D PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
-> echo "Forward PREROUTING to DTLS NAT $1"
-> iptables -t nat -A PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
-> 
-> #enable ipv4 forwarding
-> echo "1" > /proc/sys/net/ipv4/ip_forward
-> 
-> #some cmd to list the states and see, what's going on
-> #statistic:
-> #iptables -t nat -L -nvx
-> #reset statistics: 
-> #iptables -t nat -Z
-> #dump connection tracking of iptables: 
-> #conntrack -L
-> #dump connections in ipvs: 
-> #ipvsadm -L -n
+Run the script.
+
+```
+#! /bin/sh
+
+if [ -z "$1" ]  ; then
+    INTERFACE_IN=
+else 
+    INTERFACE_IN="-i $1"
+fi
+
+LOADBA_IP=192.168.178.118
+NODE_1_IP=192.168.178.123
+NODE_2_IP=192.168.178.124
+
+echo "Create IP LVS"
+ipvsadm -D -u ${LOADBA_IP}:5683
+ipvsadm -D -u ${LOADBA_IP}:5684
+ 
+echo "Create IP LVS 5683"
+ipvsadm -A -u ${LOADBA_IP}:5683 -s rr
+ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_1_IP} -m
+ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_2_IP} -m
+ 
+echo "Create IP LVS 5684"
+ipvsadm -A -u ${LOADBA_IP}:5684 -s rr
+ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_1_IP} -m
+ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_2_IP} -m
+ 
+# NAT LB using DTLS 1.2 cid
+# IPv4 layer, RFC 791, minimum 20 bytes, use IHL to calculate the effective size
+# IPv6 layer, RFC 2460, "next header" => currently not supported :-)  
+# UDP layer, RFC 768, 8 bytes
+# DTLS 1.2 header first 3 bytes "19 fe fd" for TLS12_CID
+# DTLS 1.2 header with cid 3 + 2 + 6
+echo "Create DTLS_NAT"
+iptables -t nat -N DTLS_NAT
+echo "Prepare DTLS_NAT"
+iptables -t nat -F DTLS_NAT
+# cid 1 => NODE_1_IP
+iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=1" -j DNAT --to-destination ${NODE_1_IP}
+# cid 2 => NODE_2_IP
+iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=2" -j DNAT --to-destination ${NODE_2_IP}
+ 
+echo "Remove PREROUTING to DTLS NAT $1"
+iptables -t nat -D PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
+echo "Forward PREROUTING to DTLS NAT $1"
+iptables -t nat -A PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
+ 
+#enable ipv4 forwarding
+echo "1" > /proc/sys/net/ipv4/ip_forward
+ 
+#some cmd to list the states and see, what's going on
+#statistic:
+#  iptables -t nat -L -nvx
+#reset statistics: 
+#  iptables -t nat -Z
+#dump connection tracking of iptables: 
+#  conntrack -L
+#dump connections in ipvs: 
+#  ipvsadm -L -n
+```
+
+It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" and 2192.168.178.124".
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
