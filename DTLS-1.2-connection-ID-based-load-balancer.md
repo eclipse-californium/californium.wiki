@@ -83,9 +83,9 @@ echo "Create DTLS_NAT"
 iptables -t nat -N DTLS_NAT
 echo "Prepare DTLS_NAT"
 iptables -t nat -F DTLS_NAT
-# cid 1 => NODE_1_IP
+# rule cid 1 => NODE_1_IP
 iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=1" -j DNAT --to-destination ${NODE_1_IP}
-# cid 2 => NODE_2_IP
+# rule cid 2 => NODE_2_IP
 iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=2" -j DNAT --to-destination ${NODE_2_IP}
  
 echo "Remove PREROUTING to DTLS NAT $1"
@@ -107,7 +107,14 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 #  ipvsadm -L -n
 ```
 
-It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" and 2192.168.178.124".
+It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" and 2192.168.178.124". The load-balancer doesn't use "long term state", the ipvs timeout could be configured and is used during the handshake. With the first DTLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
+
+```
+/proc/sys/net/netfilter/nf_conntrack_udp_timeout
+/proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
+```
+
+After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the DTLS12_CID record according the contained CID. If such a DTLS12_CID is received after the states expired, a new DNAT entry is created again with the specified timeout.
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
