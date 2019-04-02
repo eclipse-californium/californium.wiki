@@ -16,13 +16,13 @@ Requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the
 
 Both nodes requires a installed java and the cf-extplugtest-server or cf-plugtest-server. To be used as node, the records with the responses must be send back through the load-balancer box. That's achieved by setting up that box as gateway.
 
-> #! /bin/sh
-> 
-> ip route del 0/0
-> ip route del 192.168.178.0/24
-> 
-> ip route add 192.168.178.118/32 dev wlan0
-> ip route add default via 192.168.178.118
+`#! /bin/sh`
+ 
+`ip route del 0/0`
+`ip route del 192.168.178.0/24`
+ 
+`ip route add 192.168.178.118/32 dev wlan0`
+`ip route add default via 192.168.178.118`
 
 That assumes, that your node is in subnet "192.168.178.0/24", and your load-balancer runs on "192.168.178.118" and is reachable by the "wlan0" device.
 
