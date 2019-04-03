@@ -115,7 +115,7 @@ It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 ```
 
-After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the TLS12_CID record according the contained CID. If such a TLS12_CID is received after the states expired, a new DNAT entry is created again with the specified timeout.
+After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the TLS12_CID record according the contained CID. If such a TLS12_CID record is received after the states expired, a new DNAT entry is created again with the specified timeout.
 
 Plain coap is only load-balance using the ipvs. After the connection state expires, the client may be forwarded to a different node. So it's only sticky for that timeout.
 
