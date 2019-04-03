@@ -4,9 +4,9 @@
 
 For DTLS 1.2 it's essential, that records are encoded and decoded with connection keys negotiated during the handshake. Those keys are associated with the peer's IP endpoint, the source ip-address and port. That works well, if the network is fully controlled and static. In the NATed internet, it is an impossible task. Usually that association is only valid for a couple of seconds (e.g. 30-180s) without exchanging records. In longer quite periods that association gets lost. As consequences a new handshake is required. Even a short resumption handshake is often more than the effective payload.
 
-One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It defines to use a connection id instead of the IP endpoint to associate the negotiated keys. With that, DTLS 1.2 works now even in the NATed internet great!
+One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It introduce a new record type TLS12_CID (25 / 0x19), which contains a connection id. That connection id is then used to associate the negotiated keys instead of the IP endpoint. With that, DTLS 1.2 works now even in the NATed internet great!
 
-And the connection ID offers even more: the base to build a "stateless load-balancer". Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-)-
+And the connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-)-
 
 ## The DTLS 1.2 CID load-balancer demonstration setup
 
@@ -14,28 +14,28 @@ Requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the
 
 ### Prepare the nodes
 
-Both nodes requires a installed java and the cf-extplugtest-server or cf-plugtest-server. To be used as node, the records with the responses must be send back through the load-balancer box. That's achieved by setting up that box as gateway.
+Both nodes requires a installed java and the cf-plugtest-server. To be used as node, the records with the responses must be send back through the load-balancer box. That's achieved by setting up that box as gateway.
 
 ```
 #! /bin/sh
  
-ip route del 0/0
+ip route del default
 ip route del 192.168.178.0/24
  
 ip route add 192.168.178.118/32 dev wlan0
 ip route add default via 192.168.178.118
 ```
 
-That assumes, that your node is in subnet "192.168.178.0/24", and your load-balancer runs on "192.168.178.118" and is reachable by the "wlan0" device.
+That assumes, that your node is in subnet "192.168.178.0/24", and your load-balancer runs on "192.168.178.118" and is reachable by the "wlan0" device. This setup routes now all IPv4 traffic via the load-balancer, even the traffic in the subnet before. If you want to reach other nodes in the subnet directly, add the routes to that node as well. I chose that setup to be able to test the cluster also from a client node in the subnet. If that is not required and all clients are not in the subnet, other routes for the local interface of the nodes are possible.
 
-The cf-(ext)plugtest-server must be configure to use the node-id in the connection id. Therefore adjust the values
+The cf-plugtest-server must be configure to use the node-id in the connection id. Therefore adjust the values
 
 ```
 DTLS_CONNECTION_ID_LENGTH=6
 DTLS_CONNECTION_ID_NODE=1
 ```
 
-in the "CaliforniumReceivetest.properties" and "CaliforniumPlugtest.properties". On the second node, use 
+in the "CaliforniumPlugtest.properties" of the first node. On the second node, use 
 
 ```
 DTLS_CONNECTION_ID_LENGTH=6
@@ -63,35 +63,36 @@ echo "Create IP LVS"
 ipvsadm -D -u ${LOADBA_IP}:5683
 ipvsadm -D -u ${LOADBA_IP}:5684
  
-echo "Create IP LVS 5683"
+echo "Create IP LVS 5683 (coap without DTLS)"
 ipvsadm -A -u ${LOADBA_IP}:5683 -s rr
 ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_1_IP} -m
 ipvsadm -a -u ${LOADBA_IP}:5683 -r ${NODE_2_IP} -m
  
-echo "Create IP LVS 5684"
+echo "Create IP LVS 5684 (coaps with DTLS)"
 ipvsadm -A -u ${LOADBA_IP}:5684 -s rr
 ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_1_IP} -m
 ipvsadm -a -u ${LOADBA_IP}:5684 -r ${NODE_2_IP} -m
  
-# NAT LB using DTLS 1.2 cid
+# NAT LB using DTLS 1.2 connection ID
 # IPv4 layer, RFC 791, minimum 20 bytes, use IHL to calculate the effective size
 # IPv6 layer, RFC 2460, "next header" => currently not supported :-)  
 # UDP layer, RFC 768, 8 bytes
-# DTLS 1.2 header first 3 bytes "19 fe fd" for TLS12_CID
-# DTLS 1.2 header with cid 3 + 2 + 6
+# DTLS 1.2 header first 3 bytes "19 fe fd" for TLS12_CID (25 / 0x19)
+# DTLS 1.2 header with cid, offset 3 + 2 + 6 = 11 
+# (UDP header / 8 bytes + offset / 11 bytes - u32 shift / 3 bytes => 16)
 echo "Create DTLS_NAT"
 iptables -t nat -N DTLS_NAT
 echo "Prepare DTLS_NAT"
 iptables -t nat -F DTLS_NAT
-# rule cid 1 => NODE_1_IP
+# rule cid == 1 => NODE_1_IP
 iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=1" -j DNAT --to-destination ${NODE_1_IP}
-# rule cid 2 => NODE_2_IP
+# rule cid == 2 => NODE_2_IP
 iptables -t nat -A DTLS_NAT -m u32 --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x19FEFD && 0>>22&0x3C@ 16&0xFF=2" -j DNAT --to-destination ${NODE_2_IP}
  
 echo "Remove PREROUTING to DTLS NAT $1"
-iptables -t nat -D PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
+iptables -t nat -D PREROUTING ${INTERFACE_IN} -p udp --dport 5684 -j DTLS_NAT
 echo "Forward PREROUTING to DTLS NAT $1"
-iptables -t nat -A PREROUTING ${INTERFACE_IN} -p udp -m multiport --dports 5684,5784 -j DTLS_NAT
+iptables -t nat -A PREROUTING ${INTERFACE_IN} -p udp --dport 5684 -j DTLS_NAT
  
 #enable ipv4 forwarding
 echo "1" > /proc/sys/net/ipv4/ip_forward
@@ -107,14 +108,18 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 #  ipvsadm -L -n
 ```
 
-It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" and 2192.168.178.124". The load-balancer doesn't use "long term state", the ipvs timeout could be configured and is used during the handshake. With the first DTLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
+It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and 2192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). The load-balancer doesn't use "long term states", the ipvs timeout could be configured and is used during the handshake. With the first TLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
 
 ```
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 ```
 
-After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the DTLS12_CID record according the contained CID. If such a DTLS12_CID is received after the states expired, a new DNAT entry is created again with the specified timeout.
+After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the TLS12_CID record according the contained CID. If such a TLS12_CID is received after the states expired, a new DNAT entry is created again with the specified timeout.
+
+Plain coap is only load-balance using the ipvs. After the connection state expires, the client may be forwarded to a different node. So it's only sticky for that timeout.
+
+Encrypted coaps without "DTLS connection ID" is also only load-balance using the ipvs. After the connection state expires, the client may be forwarded to a different node. So it's only sticky for that timeout and therefore requires frequently new handshakes.
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
