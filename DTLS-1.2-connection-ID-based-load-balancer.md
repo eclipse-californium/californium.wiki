@@ -108,7 +108,7 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 #  ipvsadm -L -n
 ```
 
-It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and 2192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). The load-balancer doesn't use "long term states", the ipvs timeout could be configured and is used during the handshake. With the first TLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
+It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). The load-balancer doesn't use "long term states", the ipvs timeout could be configured and is used during the handshake. With the first TLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
 
 ```
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout
