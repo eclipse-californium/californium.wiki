@@ -6,7 +6,9 @@ For DTLS 1.2 it's essential, that records are encoded and decoded with connectio
 
 One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It introduce a new record type TLS12_CID (25 / 0x19), which contains a connection id. That connection id is then used to associate the negotiated keys instead of the IP endpoint. With that, DTLS 1.2 works now even in the NATed internet great!
 
-And the connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958) and  [lvs mailing list](http://lists.graemef.net/pipermail/lvs-users/2017-October/050518.html), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-)-
+And the connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958) and  [lvs mailing list](http://lists.graemef.net/pipermail/lvs-users/2017-October/050518.html), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-).
+
+(The PR for branch "cid_gen" is currently under review. I hope it will be soon merged into 2.0.x.)
 
 ## The DTLS 1.2 CID load-balancer demonstration setup
 
@@ -44,7 +46,7 @@ DTLS_CONNECTION_ID_NODE=2
 
 ### Prepare the load-balancer
 
-Run the script.
+Run the script with "sudo".
 
 ```
 #! /bin/sh
@@ -123,4 +125,15 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
-(will be written soon.)
+The `cf-browser` in `californium.tools` - branch "2.0.x" is updated to use DTLS with connection ID.
+[californium.tools](https://github.com/eclipse/californium.tools)
+
+If GET for the root node is executed, the description contains the node id. Other request are also valid.
+If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
+
+```
+sudo ipvsadm -L -n
+sudo iptables -t nat -L -nvx
+```
+
+The hits on the DNAT rules shows, that the load-balancer base on the connection ID works.
