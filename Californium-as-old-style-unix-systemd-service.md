@@ -35,7 +35,7 @@ For a systemd service it's a good practice, to run it as "no root, no login user
 sudo adduser --system --home /home/cali --disabled-login cali
 ```
  
-Check, if "/home/cali" have been created successfully
+Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder
 
 ```
