@@ -1,0 +1,121 @@
+# Californium as old style unix systemd service
+
+Yes, there are more modern service type out, but I still prefer the plain systemd. It requires some more steps, but it has close to no uncontrolled dependencies and runs very efficiently. Nevertheless, if someone else want to publish an other setup, feel free to contribute it.
+
+## Requirements
+
+As mention above, one of my reasons for using a unix systemd service is, it requires nearly nothing else.
+Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.7". I mainly use "1.8", and some have used it with "java 11" without complaining too much. The installation of that Java Depending on your unix distribution. Some came with an already installed java. Therefore first check, if it's already install executing 
+
+```
+java -version
+```
+
+in a command-line-terminal. If it's already installed, the output will be:
+
+```
+openjdk version "1.8.0_191"
+OpenJDK Runtime Environment (build 1.8.0_191-8u191-b12-2ubuntu0.18.04.1-b12)
+OpenJDK 64-Bit Server VM (build 25.191-b12, mixed mode)
+```
+
+The variant and version may vary, but usually all from java "1.7" on will do it and all variants (jre or jdk, may be headless) will work. If the command fails, the error message usually contains the information what to do. Using Ubuntu 18.04 LTS you may install it with:
+
+```
+sudo apt install openjdk-8-jre-headless
+```
+
+and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-cf-plugtest-server-???.jar" (replace the ??? with he version your using).
+
+## Preparation
+
+For a systemd service it's a good practice, to run it as "no root, no login user". Therefore add such a user "cali" to your system.
+
+```
+sudo adduser --system --home /home/cali --disabled-login cali
+```
+ 
+Check, if "/home/cali" have been created successfully
+Now move the californium.jar into the "/home/cali" folder
+
+```
+sudo mv cf-cf-plugtest-server-???.jar /home/cali
+```
+
+Create a service configuration file "cali.service"
+
+```
+[Unit]
+Description=Californium Plugtest Server
+BindsTo=network-online.target
+After=network-online.target
+RequiresMountsFor=/home
+
+[Service]
+Type=simple
+User=cali
+WorkingDirectory=/home/cali
+Environment="JAR=/home/cali/cf-plugtest-server-???.jar"
+Environment="ARGS=-noloopback"
+Environment="OPTS=-XX:+UseG1GC -Xmx1600m -Dlogback.configurationFile=./logback.xml"
+ExecStart=/usr/bin/java $OPTS -jar ${JAR} $ARGS
+RestartSec=10
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+and copy that into the "/etc/systemd/system" folder. Use 
+
+```
+sudo systemctl daemon-reload
+```
+
+to update systemd with the new service.
+
+## Handling of the "cali.service"
+
+To start the service, use
+
+```
+sudo systemctl start cali
+```
+ 
+Using
+
+```
+sudo systemctl status cali -n 200
+```
+
+you will see the startup logging messages.
+
+```
+sudo systemctl stop cali
+```
+
+will stop the service again.
+
+If you want the service to autostart on boot, use
+
+```
+sudo systemctl enable cali
+```
+
+to stop that
+
+```
+sudo systemctl disable cali
+```
+
+## Hardening - already done by systemd
+
+Someone will ask, what must be done to restart the service when it crashes. With systemd that's very easy, it's build in.
+   
+```
+RestartSec=10
+Restart=always
+```
+
+will restart the service after a quiet period of 10 seconds.
+
