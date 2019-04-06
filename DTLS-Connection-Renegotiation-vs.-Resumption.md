@@ -85,6 +85,8 @@ The client must react to such a request by initiating a handshake with the serve
 * The client can include the existing connection's *session ID* in the *ClientHello* message in order to indicate to the server that it only wants to negotiate new encryption keys based on the cipher already in use.
 * The client can omit the session ID from the *ClientHello* message in order to request a new full handshake which might also entail negotiation of a different cipher.
 
+# Californium 2.0.x
+
 That's the way very close to TLS.
 
 Though DTLS doesn't use a connection, the decision is to continue to use the old encryption/keys to exchange the new ones, or, to exchange them without encryption using epoch 0. Though the clients too frequently want to execute an handshake, because the state of the other peer is unclear, using encryption may be in vain. Therefore californium decided, to NOT SUPPORT RENEGOTIATION at all. There are also vulnerabilities reported for renegotiation, but with the crypto-context reported with each record, californium would not really be effected of that. So a client may start a new handshake with a session id (resumption, so not renew the premaster secret) or without (full-handshake).
