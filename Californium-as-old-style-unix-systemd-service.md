@@ -66,7 +66,8 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-and copy that into the "/etc/systemd/system" folder. Use 
+Adjust the size of the java heap according your needs.
+Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
 
 ```
 sudo systemctl daemon-reload
