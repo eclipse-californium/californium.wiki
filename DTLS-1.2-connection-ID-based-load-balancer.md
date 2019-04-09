@@ -8,25 +8,33 @@ One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https
 
 And the connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958) and  [lvs mailing list](http://lists.graemef.net/pipermail/lvs-users/2017-October/050518.html), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923, "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-).
 
-(The PR for branch "cid_gen" is currently under review. I hope it will be soon merged into 2.0.x.)
+(Currently you need to checkout the 2.0.x and build the SNAPSHOT. With 2.0.0-M15 milestone-release it will get even easier.)
 
 ## The DTLS 1.2 CID load-balancer demonstration setup
 
-Requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the load-balancer and two for the nodes. And yes, on additional box as client.
+It requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the load-balancer and two for the nodes. And yes, on additional box as client.
 
 ### Prepare the nodes
 
-Both nodes requires a installed java and the cf-plugtest-server. To be used as node, the records with the responses must be send back through the load-balancer box. That's achieved by setting up that box as gateway.
+Both nodes requires a installed java and the cf-plugtest-server. 
+If you consider to set it up as systemd service, please read [Californium as old style systemd service](https://github.com/eclipse/californium/wiki/Californium-as-old-style-unix-systemd-service) .
+To be used as node, the records with the responses must be send back through the load-balancer box. That's achieved by setting up that load-balancer box as gateway.
 
 ```
 #! /bin/sh
  
 ip route del default
+# adapt this according your ip subnet setup
 ip route del 192.168.178.0/24
  
+# adapt this according your load-balancer ip and interface setup
 ip route add 192.168.178.118/32 dev wlan0
+# adapt this according your load-balancer ip
 ip route add default via 192.168.178.118
+# add routes to other nodes in the subnet, if required
 ```
+
+[Download script](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/start-route.sh)
 
 That assumes, that your node is in subnet "192.168.178.0/24", and your load-balancer runs on "192.168.178.118" and is reachable by the "wlan0" device. This setup routes now all IPv4 traffic via the load-balancer, even the traffic in the subnet before. If you want to reach other nodes in the subnet directly, add the routes to that node as well. I chose that setup to be able to test the cluster also from a client node in the subnet. If that is not required and all clients are not in the subnet, other routes for the local interface of the nodes are possible.
 
