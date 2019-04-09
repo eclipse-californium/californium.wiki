@@ -35,6 +35,7 @@ For a systemd service it's a good practice, to run it as "no root, no login user
 sudo adduser --system --home /home/cali --disabled-login cali
 ```
  
+([template to copy lines from](https://github.com/eclipse/californium/blob/2.0.x/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
 Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder
 
@@ -66,6 +67,7 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+[cali.service](https://github.com/eclipse/californium/blob/2.0.x/demo-apps/cf-unix-setup/src/main/resources/cali.service)
 Adjust the size of the java heap according your needs.
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
 
