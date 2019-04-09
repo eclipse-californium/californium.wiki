@@ -45,7 +45,7 @@ DTLS_CONNECTION_ID_LENGTH=6
 DTLS_CONNECTION_ID_NODE=1
 ```
 
-in the "CaliforniumPlugtest.properties" of the first node. On the second node, use 
+in the "CaliforniumPlugtest.properties" of the first node. This configuration file is created the first time the application is started. It's only read on startup, so restart the application after adjust the values. On the second node, use 
 
 ```
 DTLS_CONNECTION_ID_LENGTH=6
@@ -118,14 +118,20 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 #  ipvsadm -L -n
 ```
 
-It assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). The load-balancer doesn't use "long term states", the ipvs timeout could be configured and is used during the handshake. With the first TLS12_CID record, the iptables DNAT is triggered and a entry in the nat tables is created for that. That timeout is controlled by 
+[Download script](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/startlvs.sh)
+
+(The script contains additional firewall rules to protect the DTLS 1.2 endpoint at port 5684 from foreign traffic. That's not required for the load-balancer therefore it's only in the download script.)
+
+The script assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). 
+
+The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs timeout could be configured and is used during the handshake. The iptables dnat timeout used for the TLS12_CID traffic is controlled by 
 
 ```
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 ```
 
-After the expiration of these timeouts, no state is stored in the load-balancer, except the rules to DNAT the TLS12_CID record according the contained CID. If such a TLS12_CID record is received after the states expired, a new DNAT entry is created again with the specified timeout.
+After the expiration of these timeouts, no peer specific state is stored in the load-balancer, only the node specific rules to DNAT the TLS12_CID record according the contained CID.
 
 Plain coap is only load-balance using the ipvs. After the connection state expires, the client may be forwarded to a different node. So it's only sticky for that timeout.
 
