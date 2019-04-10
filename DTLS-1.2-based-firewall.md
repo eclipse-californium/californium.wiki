@@ -35,3 +35,36 @@ iptables -A INPUT ${INTERFACE} -p udp --dport 5684 -j DTLS_FILTER
 First all UDP traffic to port 5684 is delegated to be processed by the `DTLS_FILTER` chain. The rule there uses the `u32` module. The part "0>>22&0x3C@" jumps over the IP header options using the `IHL` field of the [IP-header](https://tools.ietf.org/html/rfc791#section-3.1). The second part "7&0xFFFFFF=0x14FEFD:0x19FEFD" load 4 bytes at address 7 and mask the last 3 bytes. That results in the first 3 bytes of the DTLS records, though the UDP header is 8 bytes long. The value range for `content type` is `0x14 - 0x19` and the version for DTLS 1.2 is fixed `FEFD`.
 
 With that you can filter the traffic on your own nodes. I'm not sure, if cloud provider will support such a filter on earlier traffic stage, which would be much more effective. That would depend much on the request of such a filter. But using that filter on your own node is better than passing the traffic to the java scandium layer.
+
+To filter for "0x14FEFD:0x19FEFD" assumes, that other protocols differs in these bytes. The next sections analyse that difference.
+   
+## Protection for DNS traffic
+
+[DNS RFC 1035](https://tools.ietf.org/html/rfc1035#section-4.1.1) defines the DNS message format. Any DNS message starts with a 16 bit ID. Though the sender of the request may chose that ID, it will be easy to use 2 byte out of the value range of DTLS 1.2, the third bytes must differ to be protected by the filter above. This third byte in DNS is defined as
+
+```
++--+--+--+--+--+--+--+--+
+|QR|   Opcode  |AA|TC|RD| 
++--+--+--+--+--+--+--+--+
+```
+
+
+`QR` is unfortunately 1 for response, and matches there for the "FD".   
+
+```
+OPCODE          A four bit field that specifies kind of query in this
+                message.  This value is set by the originator of a query
+                and copied into the response.  The values are:
+
+                0               a standard query (QUERY)
+
+                1               an inverse query (IQUERY)
+
+                2               a server status request (STATUS)
+
+                3-15            reserved for future use
+```
+
+[IANA OPCODE](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-5)
+
+still have "7-15 	Unassigned". So until the "15" is assigned, and the assumption, that a DNS server is not responding to OPCODE 15 is true, the filter works for DNS. 
