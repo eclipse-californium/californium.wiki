@@ -1,6 +1,6 @@
 # DTLS 1.2 based firewall
 
-One of the major arguments not using DTLS is, that it's much harder to protect UDP traffic from DDoS than TCP traffic. On of the facts, that argument is based on, is that a lot of DDoS attack are using UDP (DNS, NTP, some are also expect CoAP to be a new source for such attacks). Though a firewall can filter TCP from UDP traffic very efficiently using the `Protocol` field of the [IP-header](https://tools.ietf.org/html/rfc791#section-3.1), it seems to be easier to protect. 
+One of the major arguments not using DTLS is, that it's much harder to protect UDP traffic from DDoS than TCP traffic. On of the facts, that argument is based on, is that a lot of DDoS attacks are using spoofed UDP with amplified responses (DNS, NTP, some are also expect CoAP to be a new source for such attacks). Such a attack sends small messages with the address of the attacks target as (wrong) source address. The UDP service then sends a larger response back. A firewall can filter TCP from UDP traffic very efficiently using the `Protocol` field of the [IP-header](https://tools.ietf.org/html/rfc791#section-3.1) and so protects your service (until the volume of the attack gets that large, that even this is not efficient enough). 
 Filtering DTLS 1.2 records is also possible and not that much harder. According RFC6347 all records have a [header structure](https://tools.ietf.org/html/rfc6347#section-4.1) which starts with a `content type` and for 1.2 followed by two fixed bytes for the version. The valid value range for `content type` is defined in [RFC 5246](https://tools.ietf.org/html/rfc5246#appendix-A.1) and will be extend by [TLS12_CID](https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-04#section-8).
 
 Using iptables a DTLS 1.2 filter could be established by 
@@ -36,7 +36,7 @@ First all UDP traffic to port 5684 is delegated to be processed by the `DTLS_FIL
 
 With that you can filter the traffic on your own nodes. I'm not sure, if cloud provider will support such a filter on earlier traffic stage, which would be much more effective. That would depend much on the request of such a filter. But using that filter on your own node is better than passing the traffic to the java scandium layer.
 
-To filter for "0x14FEFD:0x19FEFD" assumes, that other protocols differs in these bytes. The next sections analyse that difference.
+To filter for "0x14FEFD:0x19FEFD" assumes, that responses of the other protocols differs in these three bytes. The next sections analyses that difference.
    
 ## Protection for DNS traffic
 
@@ -86,4 +86,4 @@ Version (Ver):  2-bit unsigned integer.  Indicates the CoAP version
       Messages with unknown version numbers MUST be silently ignored.
 ```
 
-With the "01" for the first two bits, "0x14-0x19" is out of range, therefore the filter works for CoAP. 
+With the "01" for the first two bits, "0x14-0x19" is out of range, therefore the filter works for CoAP.
