@@ -68,3 +68,22 @@ OPCODE          A four bit field that specifies kind of query in this
 [IANA OPCODE](https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml#dns-parameters-5)
 
 still have "7-15 	Unassigned". So until the "15" is assigned, and the assumption, that a DNS server is not responding to OPCODE 15 is true, the filter works for DNS. 
+
+## Protection for CoAP traffic
+
+[CoAP RFC 7252](https://tools.ietf.org/html/rfc7252#section-3) defines the CoAP message format.
+
+```
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|Ver| T |  TKL  |      Code     |          Message ID           |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ 
+```
+
+```
+Version (Ver):  2-bit unsigned integer.  Indicates the CoAP version
+      number.  Implementations of this specification MUST set this field
+      to 1 (01 binary).  Other values are reserved for future versions.
+      Messages with unknown version numbers MUST be silently ignored.
+```
+
+With the "01" for the first two bits, "0x14-0x19" is out of range, therefore the filter works for CoAP. 
