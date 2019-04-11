@@ -69,7 +69,9 @@ LOADBA_IP=192.168.178.118
 NODE_1_IP=192.168.178.123
 NODE_2_IP=192.168.178.124
 
-echo "Create IP LVS"
+ipvsadm --set 0 0 15
+
+echo "Remove IP LVS for port 5683 and 5684"
 ipvsadm -D -u ${LOADBA_IP}:5683
 ipvsadm -D -u ${LOADBA_IP}:5684
  
