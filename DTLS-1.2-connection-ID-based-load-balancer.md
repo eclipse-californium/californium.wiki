@@ -126,7 +126,13 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 
 The script assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). 
 
-The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs timeout could be configured and is used during the handshake. The iptables dnat timeout used for the TLS12_CID traffic is controlled by 
+The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs timeout used during the handshake could be configured with
+
+```
+ipvsadm --set 0 0 15
+```
+
+The iptables dnat timeout used for the TLS12_CID traffic is controlled by 
 
 ```
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout
