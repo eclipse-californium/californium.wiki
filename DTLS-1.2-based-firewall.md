@@ -1,7 +1,8 @@
 # DTLS 1.2 based firewall
 
 One of the major arguments not using DTLS is, that it's much harder to protect UDP traffic from DDoS than TCP traffic. On of the facts, that argument is based on, is that a lot of DDoS attacks are using spoofed UDP with amplified responses (DNS, NTP, some are also expect CoAP to be a new source for such attacks). Such a attack sends small messages with the address of the attacks target as (wrong) source address. The UDP service then sends a larger response back to the attacks target. A firewall can filter TCP from UDP traffic very efficiently using the `Protocol` field of the [IP-header](https://tools.ietf.org/html/rfc791#section-3.1) and so protects your service (until the volume of the attack gets that large, that even this is not efficient enough). 
-Filtering DTLS 1.2 records is also possible and not that much harder nor inefficient than TCP. According RFC6347 all records have a [header structure](https://tools.ietf.org/html/rfc6347#section-4.1) which starts with a `content type` and for 1.2 followed by two fixed bytes for the version. The valid value range for `content type` is defined in [RFC 5246](https://tools.ietf.org/html/rfc5246#appendix-A.1) and will be extended by [TLS12_CID](https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-04#section-8).
+Filtering DTLS 1.2 records is also possible and not that much harder nor inefficient than TCP. According RFC6347 all records have a [header structure](https://tools.ietf.org/html/rfc6347#section-4.1) which starts with a `content type` and for 1.2 followed by two fixed bytes for the version. The valid value range for `content type` is defined in [RFC 5246](https://tools.ietf.org/html/rfc5246#appendix-A.1) and will be extended by [TLS12_CID](https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-04#section-8). 
+Therefore a valid DTLS 1.2 record starts with "(0x14 ... 0x19) 0xfe 0xfd". 
 
 Using iptables a DTLS 1.2 filter could be established by 
 
@@ -22,7 +23,7 @@ echo "Create DTLS_FILTER"
 iptables -N DTLS_FILTER
 echo "Prepare DTLS_FILTER"
 iptables -F DTLS_FILTER
-iptables -A DTLS_FILTER -m u32 ! --u32 "0>>22&0x3C@ 7&0xFFFFFF=0x14FEFD:0x19FEFD" -j DROP
+iptables -A DTLS_FILTER -m u32 ! --u32 "0>>22&0x3C@ 7&0xF0FFFF=0x10FEFD && 0>>22&0x3C@ 5&0x0F=4:9" -j DROP
 
 echo "Remove INPUT to DTLS filter $1"
 iptables -D INPUT ${INTERFACE} -p udp --dport 5684 -j DTLS_FILTER
