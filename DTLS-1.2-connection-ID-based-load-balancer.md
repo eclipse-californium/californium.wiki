@@ -147,8 +147,12 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 
 ## Use the DTLS 1.2 CID load-balancer demonstration
 
+### `cf-browser` in `californium.tools`
+
 The `cf-browser` in `californium.tools` - branch "2.0.x" is updated to use DTLS with connection ID.
 [californium.tools](https://github.com/eclipse/californium.tools)
+
+Currently you must build it, so checkout branch "2.0.x" and execute `mvn clean install` in the folder of "californium.tools". On success you will find "cf-browser-2.0.0-SNAPSHOT.jar" in the "run" folder of "californium.tools". start that using `java -jar cf-browser-2.0.0-SNAPSHOT.jar`.
 
 If GET for the root node is executed, the description contains the node id. Other request are also valid.
 If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
@@ -159,3 +163,13 @@ sudo iptables -t nat -L -nvx
 ```
 
 The hits on the DNAT rules shows, that the load-balancer base on the connection ID works.
+
+Using `openjdk` with `openjfx` seems to be sometimes broken. Try other jdk distributions with jfx, if your current combination of openjdk openjfx doesn't work.
+
+### `cf-cloudcoap-android` in `californium` work-in-progress branch `wip-cloudcoap-android`
+
+Currently it must be build, therefore the AndroidStudio is required and must be installed.
+Checkout the wip branch "wip-cloudcoap-android" in the "californium" repo and import the "demo-apps/cf-cloudcoap-android" project. Build with the AndroidStudio and deploy it to your Android device.
+
+The app has three pages, the first to execute GET request, the second displays the current traffic/requests statistic, and the last one containes the configuration. You may use it to GET the welcome page, similar to the `cf-browser`.
+ 
