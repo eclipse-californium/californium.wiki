@@ -164,7 +164,8 @@ sudo iptables -t nat -L -nvx
 
 The hits on the DNAT rules shows, that the load-balancer base on the connection ID works.
 
-Using `openjdk` with `openjfx` seems to be sometimes broken. Try other jdk distributions with jfx, if your current combination of openjdk openjfx doesn't work.
+Using `openjdk` with `openjfx` seems to be sometimes broken. If you use openjdk-8 ensure, that openjfx is also a java-8 version. May be this guide helps to fix it [openjfx-8](https://github.com/JabRef/help.jabref.org/issues/204).
+If your using an other java version or the guide didn't work for you, try an other jdk distributions with jfx.
 
 ### `cf-cloudcoap-android` in `californium` work-in-progress branch `wip-cloudcoap-android`
 
