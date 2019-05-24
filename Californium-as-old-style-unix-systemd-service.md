@@ -11,7 +11,7 @@ Though Californium is implemented in java without own UI, you need a Java Runtim
 java -version
 ```
 
-in a command-line-terminal. If it's already installed, the output will be:
+in a command-line-terminal. If it's already installed, the output will be similar to:
 
 ```
 openjdk version "1.8.0_191"
