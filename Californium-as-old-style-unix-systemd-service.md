@@ -25,7 +25,7 @@ The variant and version may vary, but usually all from java "1.7" on will do it 
 sudo apt install openjdk-8-jre-headless
 ```
 
-and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-cf-plugtest-server-???.jar" (replace the ??? with the version your using).
+and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 2.0.0-M15).
 
 ## Preparation
 
@@ -41,9 +41,10 @@ Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder
 
 ```
-sudo mv cf-cf-plugtest-server-???.jar /home/cali
+sudo mv cf-plugtest-server-???.jar /home/cali
 ```
 
+(Don't forget to replace the ??? with your version.)
 Create a service configuration file "cali.service"
 
 ```
@@ -69,6 +70,8 @@ WantedBy=multi-user.target
 ```
 
 [Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/cali.service)
+
+(Don't forget to replace the ??? with your version.)
 
 Adjust the size of the java heap according your needs.
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
