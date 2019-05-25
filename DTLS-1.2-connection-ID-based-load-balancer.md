@@ -2,17 +2,15 @@
 
 ## The DTLS internet pain
 
-For DTLS 1.2 it's essential, that records are encoded and decoded with connection keys negotiated during the handshake. Those keys are associated with the peer's IP endpoint, the source ip-address and port. That works well, if the network is fully controlled and static. In the NATed internet, it is an impossible task. Usually that association is only valid for a couple of seconds (e.g. 30-180s) without exchanging records. In longer quite periods that association gets lost. As consequences a new handshake is required. Even a short resumption handshake is often more than the effective payload.
+For DTLS 1.2 it's essential, that records are encoded and decoded with connection keys negotiated during the handshake. Those keys are associated with the peer's IP endpoint, the source ip-address and port. That works well, if the network is fully controlled and static. In the NATed internet, it is an impossible task. Without exchanging records that association is usually only valid for a couple of seconds (e.g. 30-180s). When a new record arrives after a quite periods, that association is lost and so the negotiated keys could not be determined. As consequences a new handshake is required. Even a short resumption handshake uses often more bytes than the effective payload.
 
-One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-03.txt). It introduce a new record type TLS12_CID (25 / 0x19), which contains a connection id. That connection id is then used to associate the negotiated keys instead of the IP endpoint. With that, DTLS 1.2 works now even in the NATed internet great! Your peer may get easier traceable by the traffic with that cid, but in my opinion many scenarios will benefit more from the achieved reliability then from the identity privacy without the cid.  
+One important part to overcome that is [draft-ietf-tls-dtls-connection-id](https://www.ietf.org/archive/id/draft-ietf-tls-dtls-connection-id-05.txt). It introduces a new record type TLS12_CID (25 / 0x19), which contains a connection id. That connection id is then used to associate the negotiated keys instead of the ephemeral IP endpoint. With that, DTLS 1.2 works now great even in the NATed internet! Your peer may became easier traceable by the traffic with that cid, but many scenarios will benefit more from the achieved reliability then they benefit from the identity privacy without the cid.  
 
-And the connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958) and  [lvs mailing list](http://lists.graemef.net/pipermail/lvs-users/2017-October/050518.html), but neither the specification nor a implementation for that connection ID was in place. That changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the PR #923 , "add a connection id generator", all pieces are ready to build such a cluster. All, OK, some may need improvements :-).
-
-(The PR #923 is merged into 2.0.x branch. You need to checkout the 2.0.x and build the SNAPSHOT `mvn clean install`. With 2.0.0-M15 milestone-release it will get easier.)
+The connection ID offers even more: the base to build a "stateless load-balancer". In a cluster the task to associate the negotiated keys is extended by using the node in the cluster, which has been used for the handshake. Simon Bernard had that vision already in 2017 [CID for nginx](https://forum.nginx.org/read.php?2,276958) and  [lvs mailing list](http://lists.graemef.net/pipermail/lvs-users/2017-October/050518.html), but neither the specification nor a implementation for that connection ID was in place. That has changed now. Since californium 2.0.0-M14 a connection ID implementation is available, and with the "connection id generator" of 2.0.0-M15 , all pieces are ready to build such a cluster. All, OK, some may need improvements :-).
 
 ## The DTLS 1.2 CID load-balancer demonstration setup
 
-It requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the load-balancer and two for the nodes. And yes, on additional box as client.
+It requires modern linux (I use ubuntu 18.04 LTS) installed on 3 boxes, one for the load-balancer and two for the nodes. And additional a client.
 
 ### Prepare the nodes
 
@@ -69,6 +67,7 @@ LOADBA_IP=192.168.178.118
 NODE_1_IP=192.168.178.123
 NODE_2_IP=192.168.178.124
 
+# configure the ipvs UDP timeout to 15s
 ipvsadm --set 0 0 15
 
 echo "Remove IP LVS for port 5683 and 5684"
@@ -108,7 +107,11 @@ iptables -t nat -A PREROUTING ${INTERFACE_IN} -p udp --dport 5684 -j DTLS_NAT
  
 #enable ipv4 forwarding
 echo "1" > /proc/sys/net/ipv4/ip_forward
- 
+
+# set DNAT timeout to 15s
+echo "15" > /proc/sys/net/netfilter/nf_conntrack_udp_timeout
+echo "15" > /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
+
 #some cmd to list the states and see, what's going on
 #statistic:
 #  iptables -t nat -L -nvx
@@ -126,18 +129,20 @@ echo "1" > /proc/sys/net/ipv4/ip_forward
 
 The script assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). 
 
-The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs timeout used during the handshake could be configured with
+The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs UDP timeout, used during the handshake, could be configured with
 
 ```
 ipvsadm --set 0 0 15
 ```
 
-The iptables dnat timeout used for the TLS12_CID traffic is controlled by 
+to 15s. The iptables dnat timeout used for the TLS12_CID traffic is controlled by 
 
 ```
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout
 /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 ```
+
+and could be configured by writing the timeout to them. It's important not to use longer timeouts. Other NATs do not only change the IP endpoint of a peer, sometimes they reuse such an IP endpoint for an other peer. With a longer timeout the cluster DNAT routes may be "accidentally" used for such a peers and may result in forwarding the record to the wrong node. 
 
 After the expiration of these timeouts, no peer specific state is stored in the load-balancer, only the node specific rules to DNAT the TLS12_CID record according the contained CID.
 
@@ -152,7 +157,10 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 The `cf-browser` in `californium.tools` - branch "2.0.x" is updated to use DTLS with connection ID.
 [californium.tools](https://github.com/eclipse/californium.tools)
 
-Currently you must build it, so checkout branch "2.0.x" and execute `mvn clean install` in the folder of "californium.tools". On success you will find "cf-browser-2.0.0-SNAPSHOT.jar" in the "run" folder of "californium.tools". start that using `java -jar cf-browser-2.0.0-SNAPSHOT.jar`.
+The 2.0.0-M15 build of the tools is deployed in the eclipse maven repository and could be downloaded
+[cf-browser-2.0.0-M15.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.0.0-M15/cf-browser-2.0.0-M15.jar)
+
+Start that using `java -jar cf-browser-2.0.0-M15.jar`.
 
 If GET for the root node is executed, the description contains the node id. Other request are also valid.
 If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
@@ -172,5 +180,5 @@ If your using an other java version or the guide didn't work for you, try an oth
 Currently it must be build, therefore the AndroidStudio is required and must be installed.
 Checkout the wip branch "wip-cloudcoap-android" in the "californium" repo and import the "demo-apps/cf-cloudcoap-android" project. Build with the AndroidStudio and deploy it to your Android device.
 
-The app has three pages, the first to execute GET request, the second displays the current traffic/requests statistic, and the last one containes the configuration. You may use it to GET the welcome page, similar to the `cf-browser`.
+The app has three pages, the first to execute GET request, the second displays the current traffic/requests statistic, and the last one contains the configuration. You may use it to GET the welcome page, similar to the `cf-browser`.
  
