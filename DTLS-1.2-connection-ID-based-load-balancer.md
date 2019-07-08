@@ -125,7 +125,7 @@ echo "15" > /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 
 The script assumes, that the load-balancer is on box "192.168.178.118", and the nodes on "192.168.178.123" (`DTLS_CONNECTION_ID_NODE=1`) and "192.168.178.124" (`DTLS_CONNECTION_ID_NODE=2`). 
 
-The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time. The ipvs UDP timeout, used during the handshake, could be configured with
+The script uses both, the ipvs (ipvsadm) and the iptables dnat. That may surprise but both are used for different periods. The ipvs is used for the handshake itself, that doesn't use cid for all handshake-records. The note which negotiates the handshake will generate a cid with a fixed prefix (0x01|0x02 ....). If in a quiet period the ipvs route times out and a TLS12_CID record is received afterwards, that prefix (0x01|0x02) is used to establish a (short time) DNAT route to the node again, which negotiated the handshake. The routes in both periods are not kept for long term, both can time out in rather short time, just to cover your maximum response time to route a message back. The ipvs UDP timeout, used during the handshake, could be configured with
 
 ```
 ipvsadm --set 0 0 15
@@ -170,11 +170,3 @@ The hits on the DNAT rules shows, that the load-balancer base on the connection 
 
 Using `openjdk` with `openjfx` seems to be sometimes broken. If you use openjdk-8 ensure, that openjfx is also a java-8 version. May be this guide helps to fix it [openjfx-8](https://github.com/JabRef/help.jabref.org/issues/204).
 If your using an other java version or the guide didn't work for you, try an other jdk distributions with jfx.
-
-### `cf-cloudcoap-android` in `californium` work-in-progress branch `wip-cloudcoap-android`
-
-Currently it must be build, therefore the AndroidStudio is required and must be installed.
-Checkout the wip branch "wip-cloudcoap-android" in the "californium" repo and import the "demo-apps/cf-cloudcoap-android" project. Build with the AndroidStudio and deploy it to your Android device.
-
-The app has three pages, the first to execute GET request, the second displays the current traffic/requests statistic, and the last one contains the configuration. You may use it to GET the welcome page, similar to the `cf-browser`.
- 
