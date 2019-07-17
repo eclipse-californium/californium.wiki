@@ -25,7 +25,7 @@ The variant and version may vary, but usually all from java "1.7" on will do it 
 sudo apt install openjdk-8-jre-headless
 ```
 
-and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 2.0.0-M15). The [cf-plugtest-server-2.0.0-M15.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/2.0.0-M15/cf-plugtest-server-2.0.0-M15.jar) is also available for download.
+and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 2.0.0-M16). The [cf-plugtest-server-2.0.0-M16.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/2.0.0-M16/cf-plugtest-server-2.0.0-M16.jar) is also available for download.
 
 ## Preparation
 
@@ -35,7 +35,7 @@ For a systemd service it's a good practice, to run it as "no root, no login user
 sudo adduser --system --home /home/cali --disabled-login cali
 ```
  
-([Download template to copy lines from](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
+([Download template to copy lines from](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
 
 Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder
@@ -69,7 +69,7 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-[Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/cali.service)
+[Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/cali.service)
 
 (Don't forget to replace the ??? with your version.)
 
