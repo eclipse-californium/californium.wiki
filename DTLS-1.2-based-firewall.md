@@ -38,7 +38,7 @@ echo "Forward INPUT to DTLS filter"
 iptables -A INPUT ${INTERFACE} -p udp --dport 5684 -j DTLS_FILTER
 ```
 
-[Download script](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/start-dtls.sh)
+[Download script](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/start-dtls.sh)
   
 First all UDP traffic to port 5684 is delegated to be processed by the `DTLS_FILTER` chain. The rule there uses the `u32` module. The part "0>>22&0x3C@" jumps over the IP header options using the `IHL` field of the [IP-header](https://tools.ietf.org/html/rfc791#section-3.1). The second part "7&0xF0FFFF=0x10FEFD" load 4 bytes at address 7 and mask the last 3 bytes excluding the 2. nibble, which has no fixed value. That reading from address 7 and mask the low 3 bytes results in the first 3 bytes of the DTLS records, though the UDP header is 8 bytes long. Then the same jump with address 5 is used to check the excluded nibble to be in the valid range from 4 to 9.
 
