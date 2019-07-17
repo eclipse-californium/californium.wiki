@@ -4,6 +4,6 @@ Californium is a CoAP implementation [RFC7252](https://tools.ietf.org/html/rfc72
 
 [Eclipse.Californium Project Overview](https://www.eclipse.org/californium/)
 
-[Eclipse.Californium Project Technical Details](https://projects.eclipse.org/projects/technology.californium)
+[Eclipse.Californium Project Technical Details](https://projects.eclipse.org/projects/iot.californium)
 
-To go futher look at the sidebar on your right.
+To go further look at the sidebar on your right.
