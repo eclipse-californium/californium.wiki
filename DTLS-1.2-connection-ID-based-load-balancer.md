@@ -28,7 +28,7 @@ ip route add default via 192.168.178.118
 # add routes to other nodes in the subnet, if required
 ```
 
-[Download script](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/start-route.sh)
+[Download script](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/start-route.sh)
 
 That assumes, that your node is in subnet "192.168.178.0/24", and your load-balancer runs on "192.168.178.118" and is reachable by the "wlan0" device. This setup routes now all IPv4 traffic via the load-balancer, even the traffic in the subnet before. If you want to reach other nodes in the subnet directly, add the routes to that node as well. I chose that setup to be able to test the cluster also from a client node in the subnet. If that is not required and all clients are not in the subnet, other routes for the local interface of the nodes are possible.
 
@@ -119,7 +119,7 @@ echo "15" > /proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
 #  ipvsadm -L -n
 ```
 
-[Download script](https://raw.githubusercontent.com/eclipse/californium/2.0.x/demo-apps/cf-unix-setup/src/main/resources/startlvs.sh)
+[Download script](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/startlvs.sh)
 
 (The script contains additional firewall rules to protect the DTLS 1.2 endpoint at port 5684 from foreign traffic. That's not required for the load-balancer therefore it's only in the download script.)
 
@@ -150,11 +150,11 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 
 ### `cf-browser` in `californium.tools`
 
-The `cf-browser` in `californium.tools` - branch "2.0.x" is updated to use DTLS with connection ID.
+The `cf-browser` in `californium.tools` - version 2.0.x, branch "master" is updated to use DTLS with connection ID.
 [californium.tools](https://github.com/eclipse/californium.tools)
 
-The 2.0.0-M15 build of the tools is deployed in the eclipse maven repository and could be downloaded
-[cf-browser-2.0.0-M15.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.0.0-M15/cf-browser-2.0.0-M15.jar)
+The 2.0.0-M16 build of the tools is deployed in the eclipse maven repository and could be downloaded
+[cf-browser-2.0.0-M16.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.0.0-M16/cf-browser-2.0.0-M16.jar)
 
 Start that using `java -jar cf-browser-2.0.0-M15.jar`.
 
