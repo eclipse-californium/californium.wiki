@@ -156,7 +156,7 @@ The `cf-browser` in `californium.tools` - version 2.0.x, branch "master" is upda
 The 2.0.0-M16 build of the tools is deployed in the eclipse maven repository and could be downloaded
 [cf-browser-2.0.0-M16.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.0.0-M16/cf-browser-2.0.0-M16.jar)
 
-Start that using `java -jar cf-browser-2.0.0-M15.jar`.
+Start that using `java -jar cf-browser-2.0.0-M16.jar`.
 
 If GET for the root node is executed, the description contains the node id. Other request are also valid.
 If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
