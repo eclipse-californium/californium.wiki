@@ -14,7 +14,7 @@ The benefits from using californium comes with many clients at a moderate reques
 [The Fragility of Industrial IoT’s Data Backbone](https://documents.trendmicro.com/assets/white_papers/wp-the-fragility-of-industrial-IoTs-data-backbone.pdf?v1)
 
 Using coap without encryption in the public internet is hopefully something very temporary.
-The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rfc7959) seems to be wrong, because a peer can not request larger blocks than the other peer offers. Only the smaller blockside is negotiated.
+The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rfc7959) seems to be wrong, because a peer can not request larger blocks than the other peer offers. Only a smaller blocksize could be negotiated.
 
 ## Robustness:
 
