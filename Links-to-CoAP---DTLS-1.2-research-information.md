@@ -16,6 +16,15 @@ The benefits from using californium comes with many clients at a moderate reques
 Using coap without encryption in the public internet is hopefully something very temporary.
 The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rfc7959) seems to be wrong, because a peer can not request larger blocks than the other peer offers. Only a smaller blocksize could be negotiated.
 
+[RFC 7457 - Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://tools.ietf.org/html/rfc7457)
+
+[Lucky 13, 2013 - Slides](https://www.ietf.org/proceedings/89/slides/slides-89-irtfopen-1.pdf)
+
+[Lucky 13, 2013 - Details and Mitigation ](http://www.ieee-security.org/TC/SP2013/papers/4977a526.pdf)
+
+[Lucky 13, 2018 - Pseudo Constant Time Implementations of TLS
+Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
+
 ## Robustness:
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
