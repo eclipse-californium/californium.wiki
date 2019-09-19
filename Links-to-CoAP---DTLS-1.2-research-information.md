@@ -8,6 +8,7 @@ It compares single request processing.
 The benefits from using californium comes with many clients at a moderate request rate each.
 
 ## Security:
+[NIST database of known vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
 
 ["the coap protocol is the next big thing for ddos attacks"](https://www.zdnet.com/article/the-coap-protocol-is-the-next-big-thing-for-ddos-attacks/)
 
