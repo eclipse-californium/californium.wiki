@@ -8,7 +8,7 @@ DNS and NTP server are mainly using standard ports, that is 53 for DNS and 123 f
 
 ## Special UDP filter based on DTLS 1.2 records
 
-Instead of filtering for general UDP records, filtering for DTLS 1.2 records is also possible. And this is not that much harder nor inefficient than filtering for TCP. According RFC6347 all records have a [header structure](https://tools.ietf.org/html/rfc6347#section-4.1) which starts with a `content type` and for 1.2 followed by two fixed bytes for the version. The valid value range for `content type` is defined in [RFC 5246](https://tools.ietf.org/html/rfc5246#appendix-A.1) and will be extended by [TLS12_CID](https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-07#section-8). The resulting value range for `content type` is therefore `0x14 - 0x19` and the version for DTLS 1.2 is fixed `0xFE 0xFD`.
+Instead of filtering for general UDP records, filtering for DTLS 1.2 records is also possible. And this is not that much harder nor inefficient than filtering for TCP. According RFC6347 all records have a [header structure](https://tools.ietf.org/html/rfc6347#section-4.1) which starts with a `content type` and for 1.2 followed by two fixed bytes for the version. The valid value range for `content type` is defined in [RFC 5246](https://tools.ietf.org/html/rfc5246#appendix-A.1) and will be extended by [TLS12_CID](https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-07#section-10). The resulting value range for `content type` is therefore `0x14 - 0x19` and the version for DTLS 1.2 is fixed `0xFE 0xFD`.
 
 Using iptables a DTLS 1.2 filter could be established by 
 
