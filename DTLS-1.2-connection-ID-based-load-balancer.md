@@ -175,4 +175,10 @@ sudo apt install openjfx=8u161-b12-1ubuntu2 libopenjfx-jni=8u161-b12-1ubuntu2 li
 sudo apt-mark hold openjfx libopenjfx-jni libopenjfx-java
 ```
 
-If your using an other java version or the guide didn't work for you, try an other jdk distributions with jfx.
+If your using an other java version or the guide didn't work for you, try an other jdk distributions with jfx. 
+
+For openjdk 11 it's required to install openjfx separately. To start the used modules `javafx.controls` and `javafx.fxml` needs to be provided. For Ubuntu 18.04 that is achieved by
+
+```
+java --module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml -jar cf-browser-2.0.0-RC1.jar
+```
