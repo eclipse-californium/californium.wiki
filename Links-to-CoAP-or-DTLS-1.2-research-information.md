@@ -26,6 +26,9 @@ The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rf
 [Lucky 13, 2018 - Pseudo Constant Time Implementations of TLS
 Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
+[This POODLE Bites: Exploiting TheSSL 3.0 Fallback]
+(https://www.openssl.org/~bodo/ssl-poodle.pdf)
+
 ## Robustness:
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
