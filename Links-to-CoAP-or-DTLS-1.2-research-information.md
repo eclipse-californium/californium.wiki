@@ -7,6 +7,10 @@
 It compares single request processing. 
 The benefits from using californium comes with many clients at a moderate request rate each.
 
+[Impact of CoAP and MQTT on NB-IoT System Performance](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6338939/)
+
+In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to send data encrypted (package < 280 bytes) from sleep-mode (PSM) into the cloud and back in about 4s. That's hard to beat.
+
 ## Security:
 [NIST database of known vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
 
