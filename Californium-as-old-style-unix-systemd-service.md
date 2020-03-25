@@ -25,7 +25,7 @@ The variant and version may vary, but usually all from java "1.7" on will do it 
 sudo apt install openjdk-8-jre-headless
 ```
 
-and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 2.2.0). The [cf-plugtest-server-2.2.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/2.1.0/cf-plugtest-server-2.2.0.jar) is also available for download.
+and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 2.2.0). The [cf-plugtest-server-2.2.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/2.2.0/cf-plugtest-server-2.2.0.jar) is also available for download.
 
 ## Preparation
 
