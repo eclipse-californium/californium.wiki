@@ -153,10 +153,10 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 The `cf-browser` in `californium.tools` - branch "master" is updated to use DTLS with connection ID since version 2.0.x.
 [californium.tools](https://github.com/eclipse/californium.tools)
 
-The 2.2.1 build of the tools is deployed in the eclipse maven repository and could be downloaded
-[cf-browser-2.2.1.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.2.1/cf-browser-2.2.1.jar)
+The 2.2.2 build of the tools is deployed in the eclipse maven repository and could be downloaded
+[cf-browser-2.2.2.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.2.2/cf-browser-2.2.2.jar)
 
-Start that using `java -jar cf-browser-2.2.1.jar`.
+Start that using `java -jar cf-browser-2.2.2.jar`.
 
 If GET for the root node is executed, the description contains the node id. Other request are also valid.
 If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
