@@ -27,6 +27,14 @@ That results in a <filename>.pcap file, which then may be further analyzed using
 
 ### Wireshark
 
+[Wireshark](https://www.wireshark.org/)
+
+[Wireshark - Ubuntu](https://wiki.ubuntuusers.de/Wireshark/)
+
+Wireshark is very powerful tool. It offers a UI to analyze the data and see the details. It maybe used to collect the data itself or to load a capture from tcpdump. For append capture-data to Californium issues, it's frequently required to select a subset and save only the intended packets. To do so, either fist close the capture, if wireshark is used for capturing, or load the capture file
+from tcpdump.
+
+
 
 
 
