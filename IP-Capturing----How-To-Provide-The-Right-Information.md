@@ -34,6 +34,8 @@ That results in a <filename>.pcap file, which then may be further analyzed using
 Wireshark is very powerful tool. It offers a UI to analyze the data and see the details. It maybe used to collect the data itself or to load a capture from tcpdump. For append capture-data to Californium issues, it's frequently required to select a subset and save only the intended packets. To do so, either fist close the capture, if wireshark is used for capturing, or load the capture file
 from tcpdump.
 
+![WireShark - Capturing](https://user-images.githubusercontent.com/10937819/88033807-16dab980-cb40-11ea-92be-9d58d3682c36.png)
+
 
 
 
