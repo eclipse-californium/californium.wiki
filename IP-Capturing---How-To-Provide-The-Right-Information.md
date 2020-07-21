@@ -1,0 +1,32 @@
+# IP Capturing
+
+Many issues requires details of the communcation to be answered.
+This should give some hint to collect them.
+
+## IP Capturing Tools - Unix (Ubuntu 18.04)
+  
+Belong many tools, two are in my opinion specially useful:
+
+* tcpdump
+* wireshark
+
+The first **tcpdump** is a simple command line tool, which allows to collect data on "headless" units.
+The second **wireshark** is a pwoerful UI Tool, which allows to collect and/or analyze that collected data.
+
+### Tcpdump
+
+[Tcpdump](https://wiki.ubuntuusers.de/tcpdump/) comes with rich feature set. In order to analyze the capture later with wireshark, it must be started with
+
+```shell
+sudo tcpdump -s 0 -w <filename>.pcap -i any '(udp port 5683) or (udp port 5684) or (udp port 53)'
+```
+
+That starts to capture all coap (udp port 5683), dtls (udp port 5684), and dns (udp port 53) and stores them in the provided file. 
+If you want to stop the capture, press Ctrl-C, or use the "-c numberORecords" option of tcpdump.
+That results in a <filename>.pcap file, which then may be further analyzed using wireshark.
+
+### Wireshark
+
+
+
+
