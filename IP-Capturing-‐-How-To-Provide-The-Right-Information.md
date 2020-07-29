@@ -36,7 +36,7 @@ from tcpdump.
 
 ![WireShark - Capturing](https://user-images.githubusercontent.com/10937819/88033807-16dab980-cb40-11ea-92be-9d58d3682c36.png)
 
-Here WireShark is used to capture the traffic. "dtls or dns" filter are applied to only see the related packets (if the issues is for dtls). 
+Here WireShark is used to capture the traffic. "dns or dtls" filter are applied to only see the related packets (if the issues is for dtls). 
 That current capture need to be stopped before being able to export packages. Therefore press the red button at the left top. If the current capture is stopped or a tcpdump capture is loaded, then the menu "File -> Export Specified Packets ..." is active and could be selected.
 
 ![select-packets](https://user-images.githubusercontent.com/10937819/88034045-6ae59e00-cb40-11ea-8546-8160ef363d1e.png)
