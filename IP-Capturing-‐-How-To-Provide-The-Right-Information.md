@@ -21,7 +21,7 @@ The second **wireshark** is a pwoerful UI Tool, which allows to collect and/or a
 sudo tcpdump -s 0 -w <filename>.pcap -i any '(udp port 5683) or (udp port 5684) or (udp port 53)'
 ```
 
-That starts to capture all coap (udp port 5683), dtls (udp port 5684), and dns (udp port 53) and stores them in the provided file. 
+That starts to capture all coap (udp port 5683), dtls (udp port 5684), and dns (udp port 53) and stores the captured traffic in the provided file. 
 If you want to stop the capture, press Ctrl-C, or use the "-c numberORecords" option of tcpdump.
 That results in a <filename>.pcap file, which then may be further analyzed using wireshark.
 
