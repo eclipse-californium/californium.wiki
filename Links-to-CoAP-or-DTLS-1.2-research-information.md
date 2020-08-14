@@ -18,6 +18,8 @@ In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to sen
 
 [The Fragility of Industrial IoT’s Data Backbone](https://documents.trendmicro.com/assets/white_papers/wp-the-fragility-of-industrial-IoTs-data-backbone.pdf?v1)
 
+[Carsten Bormann, core-email-list, about the above links](https://mailarchive.ietf.org/arch/msg/core/Gsqtx7e3QbKr52yL0vOAM4w8vKA/)
+
 Using coap without encryption in the public internet is hopefully something very temporary.
 The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rfc7959) seems to be wrong, because a peer can not request larger blocks than the other peer offers. Only a smaller blocksize could be negotiated.
 
