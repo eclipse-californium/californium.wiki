@@ -18,7 +18,8 @@ Using iptables a DTLS 1.2 filter could be established by
 # IPv6 layer, RFC 2460, "next header" => currently not supported :-)  
 # UDP layer, RFC 768, 8 bytes
 # DTLS 1.2 header first 3 bytes "14 - 19 fe fd"
-# check for "1? fe fd" and "?4-?9"
+# DTLS 1.0 header first 3 bytes "16 fe ff", Hello Verify Request
+# check for "1? fe f(d|f)" and "?4-?9"
 
 if [ -z "$1" ]  ; then
     INTERFACE=
