@@ -1,6 +1,6 @@
 # Logs and IP Capturing
 
-For many many, issues, logs and IP captures are the main source to see, what causes trouble.
+For many, many issues, logs and IP captures are the main source to see, what causes trouble.
 
 Therefore you read
 
