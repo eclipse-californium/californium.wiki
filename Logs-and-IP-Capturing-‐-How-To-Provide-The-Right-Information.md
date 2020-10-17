@@ -1,4 +1,65 @@
-# IP Capturing
+# Logs and IP Capturing
+
+For many many, issues, logs and IP captures are the main source to see, what causes trouble.
+
+Therefore you read
+
+* If you have logs, please provide them
+* If you have tcpdump captures (wireshark), please provide them.
+
+when you create a new issue.
+This guide shows, how to do so.
+
+## Logs
+
+Californium uses [slf4j](http://www.slf4j.org/) as logging API. If logs are wanted, a implementation of that API is required. The Californium's `demo-apps` are using [logback](http://logback.qos.ch/) for that.
+
+### Logs for Californium's demo-apps
+
+If you use one of the `demo-apps`, enabling logs is done by configuring `logback` with a "logback.xml" file.
+
+```xml
+<configuration>
+
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<!-- encoders are assigned the type ch.qos.logback.classic.encoder.PatternLayoutEncoder 
+			by default -->
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS} %level [%logger{0}]: %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<root level="DEBUG" >
+		<appender-ref ref="STDOUT" />
+	</root>
+
+</configuration>
+```
+
+This file is usually store in "src/main/resources" in the supporting demo-apps.
+
+(Note: not all demo-apps may support it, but adding the "logback.xml" enables it.)
+ 
+### Logs for custom apps
+
+If you want to create logs for your own application, you may use also `logback`.
+To do so, `logback` must be added to the maven dependencies of your project: 
+ 
+```xml
+<dependencies>
+        ...
+	<!-- runtime dependencies -->
+	<dependency>
+		<groupId>ch.qos.logback</groupId>
+		<artifactId>logback-classic</artifactId>
+		<scope>runtime</scope>
+	</dependency>
+</dependencies>
+```
+
+Also add the configuration file "logback.xml" as describe above.
+
+## IP Capturing
 
 Many issues requires details of the communcation to be answered.
 This should give some hint to collect them.
