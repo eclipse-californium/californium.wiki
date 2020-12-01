@@ -49,17 +49,19 @@ Create a service configuration file "cali.service"
 
 ```
 [Unit]
-Description=Californium Plugtest Server
+Description=Californium Test Server
 BindsTo=network-online.target
 After=network-online.target
 RequiresMountsFor=/home
 
 [Service]
 Type=simple
+TasksMax=256
 User=cali
 WorkingDirectory=/home/cali
-Environment="JAR=/home/cali/cf-plugtest-server-???.jar"
+Environment="JAR=/home/cali/cf-plugtest-server-?.?.?.jar"
 Environment="ARGS=-noloopback"
+# Adapt the java heap configuration "-Xmx1600m" according your environment! 
 Environment="OPTS=-XX:+UseG1GC -Xmx1600m -Dlogback.configurationFile=./logback.xml"
 ExecStart=/usr/bin/java $OPTS -jar ${JAR} $ARGS
 RestartSec=10
@@ -71,7 +73,9 @@ WantedBy=multi-user.target
 
 [Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/cali.service)
 
-(Don't forget to replace the ??? with your version.)
+(Don't forget to replace the ?.?.? with your version.)
+
+Depending on the number of connectors, the value of `TasksMax` must be adapted.
 
 Adjust the size of the java heap according your needs.
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
