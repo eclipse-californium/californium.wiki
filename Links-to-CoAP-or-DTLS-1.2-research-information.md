@@ -1,5 +1,15 @@
 # Links to research information about CoAP and DTLS 1.2
 
+## General
+
+IETF / core-wg
+
+[mail archive](https://mailarchive.ietf.org/arch/browse/core/)
+
+[github](https://github.com/core-wg)
+
+[wiki](https://github.com/core-wg/wiki/wiki)
+
 ## Performance analysis:
 
 [Analysis of CoAP Implementations for Industrial Internet of Things: A Survey](https://www.researchgate.net/publication/317546381_Analysis_of_CoAP_Implementations_for_Industrial_Internet_of_Things_A_Survey)
