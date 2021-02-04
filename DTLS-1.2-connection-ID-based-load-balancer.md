@@ -1,3 +1,5 @@
+Note: [Built-In-DTLS-CID-Load-Balancer-Cluster](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server#built-in-dtls-connection-id-load-balancer-cluster) is the current approach for load-balancing based on CID.
+
 # DTLS 1.2 load-balancer
 
 Using DTLS 1.2 in the internet comes with [pain caused by NATs](https://github.com/eclipse/californium/wiki/DTLS-1.2-connection-ID-bypassing-NATs#the-dtls-internet-pain) and so it's strongly recommended, to use it.
