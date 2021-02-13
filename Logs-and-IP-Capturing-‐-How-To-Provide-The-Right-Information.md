@@ -104,4 +104,69 @@ That current capture need to be stopped before being able to export packages. Th
 
 When "Export Specified Packets ..." is selected, this dialog appears. Usually it pays off, to limit the range to the intended subset by using the number range. Please do a final check, if the exported capture contains only the packages intended for the issue. Please zip that capture and then append it by "drag&drop" to the issue.
 
+### Wireshark - only selected item
 
+In some cases it may not be possible to provide the capture file by itself. Especially, if there are doubts about the contained information.
+If you feel, that you know the part of the information, which causes the issue, you may also provided a textual copy of the selected wireshark items. To do so, please unfold the item and all sub-item. Then select the context menu "Copy -> All Visible Selected Tree Items". 
+
+
+Paste the copied text into the issue:
+
+```sh
+Handshake Protocol: Client Hello
+    Handshake Type: Client Hello (1)
+    Length: 82
+    Message Sequence: 0
+    Fragment Offset: 0
+    Fragment Length: 82
+    Version: DTLS 1.2 (0xfefd)
+    Random: 00000000e7b7b9f600c6d84ff0858b08aa9f1f5d7a4fe8cc...
+        GMT Unix Time: Jan  1, 1970 01:00:00.000000000 CET
+        Random Bytes: e7b7b9f600c6d84ff0858b08aa9f1f5d7a4fe8cc79390093...
+    Session ID Length: 0
+    Cookie Length: 0
+    Cipher Suites Length: 2
+    Cipher Suites (1 suite)
+        Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8 (0xc0ae)
+    Compression Methods Length: 1
+    Compression Methods (1 method)
+        Compression Method: null (0)
+    Extensions Length: 38
+    Extension: client_certificate_type (len=2)
+        Type: client_certificate_type (19)
+        Length: 2
+        Certificate Type List Length: 1
+        Certificate Type List (1)
+            Certificate Type: Raw Public Key (0x02)
+    Extension: server_certificate_type (len=2)
+        Type: server_certificate_type (20)
+        Length: 2
+        Certificate Type List Length: 1
+        Certificate Type List (1)
+            Certificate Type: Raw Public Key (0x02)
+    Extension: supported_groups (len=4)
+        Type: supported_groups (10)
+        Length: 4
+        Supported Groups List Length: 2
+        Supported Groups (1 group)
+            Supported Group: secp256r1 (0x0017)
+    Extension: ec_point_formats (len=2)
+        Type: ec_point_formats (11)
+        Length: 2
+        EC point formats Length: 1
+        Elliptic curves point formats (1)
+            EC point format: uncompressed (0)
+    Extension: signature_algorithms (len=4)
+        Type: signature_algorithms (13)
+        Length: 4
+        Signature Hash Algorithms Length: 2
+        Signature Hash Algorithms (1 algorithm)
+            Signature Algorithm: ecdsa_secp256r1_sha256 (0x0403)
+                Signature Hash Algorithm Hash: SHA256 (4)
+                Signature Hash Algorithm Signature: ECDSA (3)
+    Extension: extended_master_secret (len=0)
+        Type: extended_master_secret (23)
+        Length: 0
+```  
+
+Don't forget to check, if all information contained is intended to be published! 
