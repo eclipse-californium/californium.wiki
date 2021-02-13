@@ -104,14 +104,14 @@ That current capture need to be stopped before being able to export packages. Th
 
 When "Export Specified Packets ..." is selected, this dialog appears. Usually it pays off, to limit the range to the intended subset by using the number range. Please do a final check, if the exported capture contains only the packages intended for the issue. Please zip that capture and then append it by "drag&drop" to the issue.
 
-### Wireshark - only selected item
+### Wireshark - Only Selected Items
 
 In some cases it may not be possible to provide the capture file by itself. Especially, if there are doubts about the contained information.
-If you feel, that you know the part of the information, which causes the issue, you may also provided a textual copy of the selected wireshark items. To do so, please unfold the item and all sub-item. Then select the context menu "Copy -> All Visible Selected Tree Items". 
+If you feel, that you know the part of the information, which causes the issue, you may also provided a textual copy of the selected wireshark items. To do so, please unfold the item and all sub-items. Then select the context menu "Copy -> All Visible Selected Tree Items". 
 
 ![wireshark-copy](https://user-images.githubusercontent.com/10937819/107845958-ffb33000-6ddf-11eb-9068-5b72b7590fb5.png)
 
-Paste the copied text into the issue:
+Paste the copied text into the github issue:
 
 ```sh
 Handshake Protocol: Client Hello
@@ -170,4 +170,4 @@ Handshake Protocol: Client Hello
         Length: 0
 ```  
 
-Don't forget to check, if all information contained is intended to be published! 
+Don't forget to check, if all information contained is intended to be published! Remove or replace critical information by `???` or `...`. 
