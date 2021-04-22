@@ -36,7 +36,11 @@ If you use one of the `demo-apps`, enabling logs is done by configuring `logback
 </configuration>
 ```
 
-This file is usually store in "src/main/resources" in the supporting demo-apps.
+This file is usually stored in "src/main/resources" in the supporting demo-apps. Depending on the variant to start the application, e.g. from IDE, or command line with `java -cp` or `java -jar` the file from that directory is used, or not. In the case, the file from that directory is not used, or a different "logback.xml" file should be used, this could be configured with. 
+
+```sh
+java -Dlogback.configurationFile=<your-path>/logback.xml ...
+```
 
 (Note: not all demo-apps may support it, but adding the "logback.xml" enables it.)
  
