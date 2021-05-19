@@ -46,6 +46,9 @@ Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 [This POODLE Bites: Exploiting TheSSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
 
+[Core - CoAP - Attacks](https://www.ietf.org/archive/id/draft-mattsson-core-coap-attacks-00.txt)
+[Core - CoAP - Attacks, Related github project](https://github.com/EricssonResearch/coap-actuators)
+
 ## Robustness:
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
