@@ -52,6 +52,8 @@ Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 [Core - CoAP - Attacks, announcing e-mail with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
 
+The references seems to refer to each other, FMPOV a good one is [NETSCOUT, CoAP Attacks In The Wild](https://www.netscout.com/blog/asert/coap-attacks-wild). In sum, this is the same information as the "the coap protocol is the next big thing for ddos attacks" above. 
+
 ## Robustness:
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
