@@ -50,6 +50,8 @@ Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 [Core - CoAP - Attacks, related github project](https://github.com/EricssonResearch/coap-actuators)
 
+[Core - CoAP - Attacks, announcing e-mail with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
+
 ## Robustness:
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
