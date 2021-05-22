@@ -10,7 +10,7 @@ IETF / core-wg
 
 [wiki](https://github.com/core-wg/wiki/wiki)
 
-## Performance analysis:
+## Performance analysis
 
 [Analysis of CoAP Implementations for Industrial Internet of Things: A Survey](https://www.researchgate.net/publication/317546381_Analysis_of_CoAP_Implementations_for_Industrial_Internet_of_Things_A_Survey)
 
@@ -21,7 +21,7 @@ The benefits from using californium comes with many clients at a moderate reques
 
 In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to send data encrypted (package < 280 bytes) from sleep-mode (PSM) into the cloud and back in about 4s. That's hard to beat.
 
-## Security:
+## Security
 [NIST database of known CoAP vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
 
 [NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=DTLS&search_type=all)
@@ -35,6 +35,14 @@ In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to sen
 Using coap without encryption in the public internet is hopefully something very temporary.
 The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rfc7959) seems to be wrong, because a peer can not request larger blocks than the other peer offers. Only a smaller blocksize could be negotiated.
 
+[Core - CoAP - Attacks](https://www.ietf.org/archive/id/draft-mattsson-core-coap-attacks-00.txt)
+
+[Core - CoAP - Attacks, related github project](https://github.com/EricssonResearch/coap-actuators)
+
+[Core - CoAP - Attacks, announcing e-mail with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
+
+The references seems to refer to the same. FMPOV a good one is [NETSCOUT, CoAP Attacks In The Wild](https://www.netscout.com/blog/asert/coap-attacks-wild). In sum, this is the same information as the "the coap protocol is the next big thing for ddos attacks" above. 
+
 [RFC 7457 - Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://tools.ietf.org/html/rfc7457)
 
 [Lucky 13, 2013 - Slides](https://www.ietf.org/proceedings/89/slides/slides-89-irtfopen-1.pdf)
@@ -44,15 +52,7 @@ The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rf
 [Lucky 13, 2018 - Pseudo Constant Time Implementations of TLS
 Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
-[This POODLE Bites: Exploiting TheSSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
-
-[Core - CoAP - Attacks](https://www.ietf.org/archive/id/draft-mattsson-core-coap-attacks-00.txt)
-
-[Core - CoAP - Attacks, related github project](https://github.com/EricssonResearch/coap-actuators)
-
-[Core - CoAP - Attacks, announcing e-mail with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
-
-The references seems to refer to the same. FMPOV a good one is [NETSCOUT, CoAP Attacks In The Wild](https://www.netscout.com/blog/asert/coap-attacks-wild). In sum, this is the same information as the "the coap protocol is the next big thing for ddos attacks" above. 
+[This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
 
 ## Robustness:
 
@@ -64,3 +64,7 @@ Running californium's plugtest server (2.0.x) now for more than a year in a publ
 [Exploring the Possibilities of Robustness Testing CoAP Implementations Using Evolutionary Fuzzing](http://www.nada.kth.se/~ann/exjobb/fredrik_liljedahl.pdf)
 
 That test didn't cover californium.
+
+[DTLS Fuzzer](https://github.com/assist-project/dtls-fuzzer/)
+
+Use it, and report your findings.
