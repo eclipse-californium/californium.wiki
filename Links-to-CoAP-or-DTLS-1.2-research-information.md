@@ -15,7 +15,7 @@ IETF / core-wg
 [Analysis of CoAP Implementations for Industrial Internet of Things: A Survey](https://www.researchgate.net/publication/317546381_Analysis_of_CoAP_Implementations_for_Industrial_Internet_of_Things_A_Survey)
 
 It compares single request processing. 
-The benefits from using californium comes with many clients at a moderate request rate each.
+The benefits from using californium comes with many clients at a moderate request rate each. Californium is able to process about 30.000 request per second (in sum) from several thousand clients using encryption on a J5005 (4x1.5 GHz CPU, 16 GB Ram).
 
 [Impact of CoAP and MQTT on NB-IoT System Performance](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6338939/)
 
