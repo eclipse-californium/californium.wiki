@@ -54,7 +54,7 @@ Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 [This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
 
-## Robustness:
+## Robustness
 
 [Robustness Testing of CoAP Server-side Implementations](https://pdfs.semanticscholar.org/487b/7a45bc5962fd2cdf65da2caa05fcaef64591.pdf)
 
