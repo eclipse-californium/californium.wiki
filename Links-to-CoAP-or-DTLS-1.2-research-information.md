@@ -39,9 +39,9 @@ The statements about using [RFC 7959 - Blockwise](https://tools.ietf.org/html/rf
 
 [Core - CoAP - Attacks, related github project](https://github.com/EricssonResearch/coap-actuators)
 
-[Core - CoAP - Attacks, announcing e-mail with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
+[John Mattsson, core-email-list, Core - CoAP - Attacks, announcement with additional reference links](https://mailarchive.ietf.org/arch/msg/core/uDhzskRtnxu4-kL1aRubeeV6d1U/)
 
-The references seems to refer to the same. FMPOV a good one is [NETSCOUT, CoAP Attacks In The Wild](https://www.netscout.com/blog/asert/coap-attacks-wild). In sum, this is the same information as the "the coap protocol is the next big thing for ddos attacks" above. 
+The references seems to refer to the same threat. FMPOV a good one is [NETSCOUT, CoAP Attacks In The Wild](https://www.netscout.com/blog/asert/coap-attacks-wild). In sum, this is the same information as the "the coap protocol is the next big thing for ddos attacks" above. 
 
 [RFC 7457 - Summarizing Known Attacks on Transport Layer Security (TLS) and Datagram TLS (DTLS)](https://tools.ietf.org/html/rfc7457)
 
