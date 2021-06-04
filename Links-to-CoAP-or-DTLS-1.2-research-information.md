@@ -79,12 +79,13 @@ Very popular IoT search engine. Free and advanced plans. Offers APIs for automat
 
 [Shadowserver - CoAP Scan](https://scan.shadowserver.org/coap/)
 
+Own basic research:
+
 Using about 40.000 ip-addresses from shodan "coap" search to send GET request and on success DISCOVER request, results in June 2021 in:
 
 ```
 all: 37429, avg.: 349, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 991, 95%: 991, max.: 1294
 ```
 
-The average is coap-message size 350 bytes, the median 143 bytes.
+The average coap-message size is 350 bytes, the median is 143 bytes.
  
-
