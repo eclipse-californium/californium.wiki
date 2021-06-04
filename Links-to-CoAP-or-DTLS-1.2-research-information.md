@@ -68,3 +68,9 @@ That test didn't cover californium.
 [DTLS Fuzzer](https://github.com/assist-project/dtls-fuzzer/)
 
 Use it, and report your findings.
+
+## Research sites
+
+[Shodan](https://www.shodan.io)
+
+[Shadowserver](https://www.shadowserver.org)
