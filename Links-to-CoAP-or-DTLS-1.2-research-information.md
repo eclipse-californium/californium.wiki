@@ -69,8 +69,22 @@ That test didn't cover californium.
 
 Use it, and report your findings.
 
-## Research sites
+## Research Sites - Current Scans
 
-[Shodan](https://www.shodan.io)
+[Shodan](https://www.shodan.io/search?query=coap)
 
-[Shadowserver](https://www.shadowserver.org)
+Very popular IoT search engine. Free and advanced plans. Offers APIs for automated usage.
+
+[Shadowserver - CoAP Report](https://www.shadowserver.org/news/accessible-coap-report-scanning-for-exposed-constrained-application-protocol-services/)
+
+[Shadowserver - CoAP Scan](https://scan.shadowserver.org/coap/)
+
+Using about 40.000 ip-addresses from shodan "coap" search to send GET request and on success DISCOVER request, results in June 2021 in:
+
+```
+all: 37429, avg.: 349, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 991, 95%: 991, max.: 1294
+```
+
+The average is coap-message size 350 bytes, the median 143 bytes.
+ 
+
