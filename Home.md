@@ -10,7 +10,7 @@ Californium is a CoAP implementation [RFC7252](https://tools.ietf.org/html/rfc72
 
 To go further look at the sidebar on your right.
 
-[Maven Central Repository - Releases 2.6.4](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:2.6.4)
+[Maven Central Repository - Releases 2.6.5](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:2.6.5)
 
 [Maven Central Repository - Milestone 3.0.0-M3](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:3.0.0-M3)
 
