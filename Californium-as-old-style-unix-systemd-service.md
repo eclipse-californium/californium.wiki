@@ -100,7 +100,13 @@ Using
 sudo systemctl status cali -n 200
 ```
 
-you will see the startup logging messages.
+you will see the startup logging messages. Or
+
+```
+sudo journalctl -n 200 -f -b -u cali
+```
+
+for more logging messages.
 
 ```
 sudo systemctl stop cali
