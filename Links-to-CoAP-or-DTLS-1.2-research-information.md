@@ -10,6 +10,8 @@
 
 [wiki](https://github.com/core-wg/wiki/wiki)
 
+[Constrained Application Protocol (CoAP): Corrections and Clarifications](https://github.com/core-wg/corrclar)
+
 ### IETF / tls-wg
 
 [mail archive](https://mailarchive.ietf.org/arch/browse/tls/)
