@@ -73,7 +73,7 @@ Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 ## Security - General
 
-[Neztscout - DDoS](https://www.netscout.com/what-is-ddos)
+[Netscout - DDoS](https://www.netscout.com/what-is-ddos)
 
 ## Robustness
 
