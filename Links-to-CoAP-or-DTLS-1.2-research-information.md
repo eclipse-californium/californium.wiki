@@ -37,7 +37,8 @@ The benefits from using californium comes with many clients at a moderate reques
 
 In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to send data encrypted (package < 280 bytes) from sleep-mode (PSM) into the cloud and back in about 4s. That's hard to beat.
 
-## Security
+## Security - DTLS / CoAP
+
 [NIST database of known CoAP vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
 
 [NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=DTLS&search_type=all)
@@ -69,6 +70,10 @@ The references seems to refer to the same threat. FMPOV a good one is [NETSCOUT,
 Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
 
 [This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
+
+## Security - General
+
+[Neztscout - DDoS](https://www.netscout.com/what-is-ddos)
 
 ## Robustness
 
