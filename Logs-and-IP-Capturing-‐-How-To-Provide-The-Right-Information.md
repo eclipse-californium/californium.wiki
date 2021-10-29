@@ -112,9 +112,11 @@ When "Export Specified Packets ..." is selected, this dialog appears. Usually it
 
 ### Decrypt messages for PSK Cipher Suites
 
-If all handshake-messages, from the ClientHello up to the server's Finish are captured, wireshark is able to decrypt a the records, if you provide the secret key in the configuration
+If all handshake-messages, from the client's `ClientHello` up to the server's `Finish` are captured, wireshark is able to decrypt a the records, if you provide the secret key in the configuration. Therefore chose the menu, "Edit - > Preferences ...". Select in the dialog's tree on the left side "Protocols -> DTLS" and the settings  for "Datagram Transport Layer Security".    
 
+![wireshark-psk-secret](https://user-images.githubusercontent.com/10937819/139446291-6f0830f3-a5e6-41a1-a9b0-5cd200b65588.png)
 
+Enter the value of the (secret) `Pre-Shared  Key` there in hexadecimal, e.g. "73656372657450534b" for "secretPSK".
 
 ### Wireshark - Only Selected Items
 
