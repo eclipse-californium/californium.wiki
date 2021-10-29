@@ -108,7 +108,7 @@ That current capture need to be stopped before being able to export packages. Th
 
 ![select-packets](https://user-images.githubusercontent.com/10937819/88034045-6ae59e00-cb40-11ea-8546-8160ef363d1e.png)
 
-When "Export Specified Packets ..." is selected, this dialog appears. Usually it pays off, to limit the range to the intended subset by using the number range. Please do a final check, if the exported capture contains only the packages intended for the issue. The current wireshark version offers you to "compress with gzip" us that. Or, if you  use an older version, please zip that capture and then append it by "drag&drop" to the issue.
+When "Export Specified Packets ..." is selected, this dialog appears. Usually it pays off, to limit the range to the intended subset by using the number range. Please do a final check, if the exported capture contains only the packages intended for the issue. The current wireshark version offers you to "Compress with gzip" use that. Or, if you  use an older version, please zip that capture and then append it by "drag&drop" to the issue.
 
 ### Decrypt messages for PSK Cipher Suites
 
