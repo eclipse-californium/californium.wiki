@@ -12,7 +12,7 @@ To go further look at the sidebar on your right.
 
 [Maven Central Repository - Releases 2.6.5](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:2.6.5)
 
-[Maven Central Repository - Milestone 3.0.0-RC2](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:3.0.0-RC2)
+[Maven Central Repository - Release 3.0.0](https://search.maven.org/search?q=g:org.eclipse.californium%20a:parent%20v:3.0.0)
 
 [Eclipse.Californium Repository - Releases](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium)
 
