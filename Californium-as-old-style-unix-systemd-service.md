@@ -29,7 +29,7 @@ or
 sudo apt install openjdk-11-jre-headless
 ```
 
-and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.0.0-RC2). The [cf-plugtest-server-3.0.0-RC2.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0-RC2/cf-plugtest-server-3.0.0-RC2.jar) is also available for download.
+and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.0.0). The [cf-plugtest-server-3.0.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) is also available for download.
 
 ## Preparation
 
@@ -78,8 +78,9 @@ WantedBy=multi-user.target
 
 [Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/cali.service)
 
-Depending on the number of connectors, the value of `TasksMax` must be adapted. 
-Note: the number of connectors is not the number of connections. A connector can run many connections and doesn't require to use a high number of tasks.  
+Depending on the number of connectors, the value of `TasksMax` in the service description must be adapted. There may be also a limit of  `TasksMax` from the machine it runs on. Especially, if a container solution is used instead of VM.  Check, if  "/proc/user_beancounters" is available, and if so, check the number of "numproc". The required number depends also from the used configuration value in the "Californium???3.properties". Check the values for receiving and sending threads per connector.  
+
+**Note:** the number of connectors is not the number of connections. A connector can run many connections and doesn't require to use a high number of tasks.  
 
 Adjust the size of the java heap according your needs.
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
@@ -157,3 +158,41 @@ OOMPolicy=stop
 ```
 
 will restart the service after a quiet period of 10 seconds.
+
+## fail2ban
+
+To ban some host from sending malicious messages, Californium support to write the source ip-addresses of  malicious messages into a special log file.
+The plugtest-server uses logback for logging, and configures therefore a file-appender and configures the logger "org.eclipse.californium.ban" to use that.
+
+```
+	<appender name="BAN_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>logs/ban.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<!-- roll-over monthly, or if filesize exceeds -->
+			<fileNamePattern>logs/ban-%d{yyyy-MM}.%i.log</fileNamePattern>
+			<!-- each file should be at most 1MB, keep 10 files worth of history, but at most 10MB -->
+			<maxFileSize>1MB</maxFileSize>
+			<maxHistory>10</maxHistory>
+			<totalSizeCap>10MB</totalSizeCap>
+		</rollingPolicy>
+
+		<encoder>
+			<!-- use tab to separate timestamp from message -->
+			<pattern>[%date{yyyy-MM-dd HH:mm:ss}]\t%msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<logger name="org.eclipse.californium.ban" level="INFO" additivity="false">
+		<appender-ref ref="BAN_FILE" />
+	</logger>
+
+``` 
+
+That content of that file is:
+
+> [2021-11-03 12:48:34]	coap+tcp TCP Message has invalid token length (> 8) 14; 6E636F64696E673A TCP Ban: ??.??.??.??
+> [2021-11-03 12:48:34]	coap+tcp TCP Message has invalid token length (> 8) 13; 0D0A416363657074 TCP Ban: ??.??.??.??
+> [2021-11-03 12:48:34]	coap+tcp Not a CoAP response code: 3.05; 67653A20656E2D55 TCP Ban: ??.??.??.??
+> [2021-11-03 12:48:34]	coap+tcp illegal message code; 302E390D0A TCP Ban: ??.??.??.??
+> [2021-11-03 13:09:42]	coaps Option Content-Format value of 3 bytes must be in range of [0-2] bytes. 5203ABD914E9B763 DTLS Ban: ??.??.??.??
+> [2021-11-03 13:10:11]	coaps Option Content-Format value of 3 bytes must be in range of [0-2] bytes. 5203ABDA15E9B763 DTLS Ban:??.??.??.??
