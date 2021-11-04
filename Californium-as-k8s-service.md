@@ -396,7 +396,7 @@ statefulset.apps/cf-extserver-a   2/2     24h
 # No UDP Load-Balancer, No IPv6 Support
 
 A few clouds are still not supporting an UDP load-balancer. And some no IPv6 inbound traffic for k8s.
-Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/master/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short time future and for test purpose.
+Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/master/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short term and for test purpose.
 
 It could be downloaded from [Eclipse Repository - cf-nat](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-nat/3.0.0/cf-nat-3.0.0.jar). The utility can solve both, the missing  UDP load-balacner and translating IPv6 to IPv4. It uses source-Nating and is therefore limitied in the number of concurrent clients (while concurrent si then defined by the NAT timeout for entries, default 30s).
 
