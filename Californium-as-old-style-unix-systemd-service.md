@@ -188,7 +188,7 @@ The plugtest-server uses logback for logging, and configures therefore a file-ap
 
 ``` 
 
-That content of that file is:
+The content of that file is:
 
 ``` 
 [2021-11-03 12:48:34]	coap+tcp TCP Message has invalid token length (> 8) 14; 6E636F64696E673A TCP Ban: ??.??.??.??
@@ -198,3 +198,70 @@ That content of that file is:
 [2021-11-03 13:09:42]	coaps Option Content-Format value of 3 bytes must be in range of [0-2] bytes. 5203ABD914E9B763 DTLS Ban: ??.??.??.??
 [2021-11-03 13:10:11]	coaps Option Content-Format value of 3 bytes must be in range of [0-2] bytes. 5203ABDA15E9B763 DTLS Ban:??.??.??.??
 ``` 
+
+### fail2ban - installation
+
+``` 
+sudo apt install fail2ban
+```
+
+To configure fail2ban, define a filter:
+
+``` 
+[INCLUDES]
+
+before = common.conf
+
+[Definition]
+
+failregex = Ban:\s+<HOST>
+``` 
+
+and copy [cali.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali.conf) into folder "/etc/fail2ban/filter.d". That selects the `<HOST>` after the tag "Ban:".
+
+Then create a jail:
+
+``` 
+[DEFAULT]
+bantime  = 1800
+findtime = 300
+maxretry = 3
+
+[cali-udp]
+enabled  = true
+port     = 5683,5684
+protocol = udp
+filter = cali
+logpath  = /home/cali/logs/ban.log
+maxretry = 3
+
+[cali-tcp]
+enabled  = true
+port     = 5683,5684
+protocol = tcp
+filter = cali
+logpath  = /home/cali/logs/ban.log
+maxretry = 3
+``` 
+
+and copy [cali2fail.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf) into folder "/etc/fail2ban/jailr.d". That applies the before defined filter to the "ban.log" and "jails"  `<HOST>` on 3 failures within the last 5 minutes for 30 minutes.
+
+To check the jail, use
+
+``` 
+sudo fail2ban-client status cali-udp
+
+Status for the jail: cali-udp
+|- Filter
+|  |- Currently failed:	1
+|  |- Total failed:	210
+|  `- File list:	/home/cali/logs/ban.log
+`- Actions
+   |- Currently banned:	0
+   |- Total banned:	7
+   `- Banned IP list:	
+``` 
+
+
+
+ 
