@@ -2,7 +2,7 @@ In the last years, [k8s](https://kubernetes.io/) got very common to run applicat
 
 A [k8s](https://kubernetes.io/) application is provided as [containers](https://kubernetes.io/docs/concepts/containers) and the maintained and orchestrated by k8s using REST APIs or [kubectl](https://kubernetes.io/docs/reference/kubectl/overview/). 
 
-This page is not intended to be a "step by step" tutorial. It rather provides an overview of steps, which must be followed, usually amended by the tutorial a cloud provider offers to us the managed [k8s](https://kubernetes.io/) there. Some cloud  providers offers also complete tool-chains, so the approach may differ a lot.
+This page is not intended to be a "step by step" tutorial. It rather provides an overview of steps, which must be followed, usually amended by the tutorial of a cloud provider, that  offered to use their managed [k8s](https://kubernetes.io/) there. Some cloud  providers offers also complete tool-chains, so the approach may differ a lot.
 
 # Container Images
 
