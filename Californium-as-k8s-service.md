@@ -106,7 +106,7 @@ describes the external view: it creates a load-balancer and exposes the ports of
 > kubectl apply -f k8s.yaml
 ```
 
-To define the application, a deployment is used
+To define the application, a deployment (here a statefulset) is used
 
 ```
 apiVersion: apps/v1
@@ -223,4 +223,82 @@ It's also possible to build and tag in one step:
 
 # k8s access Container Registry
 
-Now the container image is pushed in the cloud-registry, the k8s deployment .  
+Now the container image is pushed in the cloud-registry, the k8s deployment requires to know the image to pull. Therefore
+
+```
+> kubectl patch statefulset cf-extserver-a --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value":"<cloud-registry>/cf-extserver-jdk11-slim"}]'
+```
+
+The downside of this approach occurs during development, you may push a new image on the already used `tag`, but other components may have cached an other image with that `tag`. Even, if the `tag` uses also a version, e.g. "<cloud-registry>/cf-extserver-jdk11-slim:3.0.0.<n>", that may get accidentally  reused and ends up in hard to find errors. Therefore it's more reliable to use the `digest` than the `tag`.
+
+```
+> docker pull <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
+
+3.0.0.3: Pulling from cf-extserver-jdk11-slim
+Digest: sha256:735f6b401ab66cc74cd351508e72bd4b06029850dfdd8574483be55660918a9a
+Status: Image is up to date for <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
+<cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
+```
+
+and so
+
+```
+> kubectl patch statefulset cf-extserver-a --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value":"<cloud-registry>/cf-extserver-jdk11-slim@sha256:735f6b401ab66cc74cd351508e72bd4b06029850dfdd8574483be55660918a9a"}]'
+```
+
+That results in
+
+```
+> kubectl describe statefulset/cf-extserver-a
+
+Name:               cf-extserver-a
+CreationTimestamp:  Thu, 04 Nov 2021 16:14:27 +0100
+Selector:           app=cf-extserver
+Labels:             app=cf-extserver
+Annotations:        <none>
+Replicas:           2 desired | 2 total
+Update Strategy:    RollingUpdate
+  Partition:        0
+Pods Status:        2 Running / 0 Waiting / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=cf-extserver
+           initialDtlsClusterNodes=2
+  Containers:
+   cf-extserver:
+    Image:       <cloud-registry>/cf-extserver-jdk11-slim@sha256:735f6b401ab66cc74cd351508e72bd4b06029850dfdd8574483be55660918a9a
+    Ports:       5783/UDP, 5784/UDP, 5884/UDP, 8080/TCP, 5884/TCP
+    Host Ports:  0/UDP, 0/UDP, 0/UDP, 0/TCP, 0/TCP
+    Readiness:   http-get http://:cf-http-monitor/ready delay=3s timeout=1s period=1s #success=1 #failure=3
+    Environment:
+      KUBECTL_TOKEN:                <set to the key 'kubectl_token' in secret 'cf-extserver-config'>                Optional: true
+      KUBECTL_HOST:                 <set to the key 'kubectl_host' in secret 'cf-extserver-config'>                 Optional: true
+      KUBECTL_NAMESPACE:            <set to the key 'kubectl_namespace' in secret 'cf-extserver-config'>            Optional: true
+      KUBECTL_SELECTOR:             <set to the key 'kubectl_selector' in secret 'cf-extserver-config'>             Optional: true
+      KUBECTL_SELECTOR_LABEL:       <set to the key 'kubectl_selector_label' in secret 'cf-extserver-config'>       Optional: true
+      KUBECTL_NODE_ID:              <set to the key 'kubectl_node_id' in secret 'cf-extserver-config'>              Optional: true
+      DTLS_CID_MGMT_IDENTITY:       <set to the key 'dtls_cid_mgmt_identity' in secret 'cf-extserver-config'>       Optional: true
+      DTLS_CID_MGMT_SECRET_BASE64:  <set to the key 'dtls_cid_mgmt_secret_base64' in secret 'cf-extserver-config'>  Optional: true
+    Mounts:
+      /etc/certs from cf-extserver-config-files (ro)
+  Volumes:
+   cf-extserver-config-files:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  cf-extserver-config
+    Optional:    false
+Volume Claims:   <none>
+Events:          <none>
+```
+
+# Access rights
+
+If you try the above procedure, you may get faced several "authorization" issues. One is to allow k8s to access the cloud container-registry. In some clouds that may be the default, some use a simple UI to grant k8s running on the same cloud access to the  container-registry. Others the setup is a little more complex and the cloud providers therefore offer tutorials.
+
+The other topic is accessing the k8s REST API from the pods themself. Californium lists all sibling pods using 
+
+```
+```
+
+
+
+
+  
