@@ -221,7 +221,7 @@ It's also possible to build and tag in one step:
 > docker build . -t <cloud-registry>/cf-extserver-jdk11-slim -f service/Dockerfile
 ```
 
-# k8s access Container Registry
+# k8s - Accessing The  Container Registry
 
 Now the container image is pushed in the cloud-registry, the k8s deployment requires to know the image to pull. Therefore
 
@@ -289,16 +289,93 @@ Volume Claims:   <none>
 Events:          <none>
 ```
 
-# Access rights
+# Access Rights
 
 If you try the above procedure, you may get faced several "authorization" issues. One is to allow k8s to access the cloud container-registry. In some clouds that may be the default, some use a simple UI to grant k8s running on the same cloud access to the  container-registry. Others the setup is a little more complex and the cloud providers therefore offer tutorials.
 
 The other topic is accessing the k8s REST API from the pods themself. Californium lists all sibling pods using 
 
 ```
+GET https://kubernetes.default.svc/api/v1/namespaces/default/pods
 ```
 
+To grant permission to do so,
 
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: list-pods
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: list-pods-rb
+subjects:
+- kind: ServiceAccount
+  name: default
+roleRef:
+  kind: Role
+  name: list-pods
+  apiGroup: ""
+```
 
+(See [k8s-rbac](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8s-rbac.yaml).)
+
+a "list-pods" role must be applied.
+
+```
+> kubectl apply -f k8s-rbac.yaml
+```
+
+# Boring Details
+
+Above you have seen something as:
+
+```
+
+    Environment:
+      KUBECTL_TOKEN:                <set to the key 'kubectl_token' in secret 'cf-extserver-config'>                Optional: true
+      KUBECTL_HOST:                 <set to the key 'kubectl_host' in secret 'cf-extserver-config'>                 Optional: true
+      KUBECTL_NAMESPACE:            <set to the key 'kubectl_namespace' in secret 'cf-extserver-config'>            Optional: true
+      KUBECTL_SELECTOR:             <set to the key 'kubectl_selector' in secret 'cf-extserver-config'>             Optional: true
+      KUBECTL_SELECTOR_LABEL:       <set to the key 'kubectl_selector_label' in secret 'cf-extserver-config'>       Optional: true
+      KUBECTL_NODE_ID:              <set to the key 'kubectl_node_id' in secret 'cf-extserver-config'>              Optional: true
+      DTLS_CID_MGMT_IDENTITY:       <set to the key 'dtls_cid_mgmt_identity' in secret 'cf-extserver-config'>       Optional: true
+      DTLS_CID_MGMT_SECRET_BASE64:  <set to the key 'dtls_cid_mgmt_secret_base64' in secret 'cf-extserver-config'>  Optional: true
+    Mounts:
+      /etc/certs from cf-extserver-config-files (ro)
+
+```
+
+These values are set via a k8s `secret`.
+
+```
+> kubectl create secret generic cf-extserver-config \
+	  --from-file=https_client_cert.pem="service/client.pem" \
+	  --from-file=https_client_trust.pem="service/caTrustStore.pem" \
+	  --from-file=https_server_cert.pem="service/server.pem" \
+	  --from-file=https_server_trust.pem="service/caTrustStore.pem" \
+	  --from-literal=kubectl_token="" \
+	  --from-literal=kubectl_selector_label="controller-revision-hash" \
+	  --from-literal=dtls_cid_mgmt_identity="cid-cluster-manager" \
+	  --from-literal=dtls_cid_mgmt_secret_base64="${secret}"
+```
+
+# All Together
+
+For people new to k8s, that's a lot of stuff. Therefore all files to use the extended plugtest server as k8s service are contained in [service](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server/service). The idea is to call it with
+
+```
+service/deploy_k8s.sh (install|update0)
+```
+
+for local deployment (using microk8s).
+
+For a cloud deployment, adapt [deplay_k8s_cloud.sh](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server/service/deplay_k8s_cloud.sh) with your values and use that.
 
   
