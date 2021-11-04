@@ -387,11 +387,23 @@ pod/cf-extserver-a-0   1/1     Running   0          24h
 pod/cf-extserver-a-1   1/1     Running   0          24h
 
 NAME                   TYPE           CLUSTER-IP     EXTERNAL-IP    PORT(S)                         AGE
-service/cf-extserver   LoadBalancer   ???  ???   5783:30783/UDP,5784:30784/UDP   24h
+service/cf-extserver   LoadBalancer   ???.??.??.???  ???.??.??.??   5783:30783/UDP,5784:30784/UDP   24h
 
 NAME                              READY   AGE
 statefulset.apps/cf-extserver-a   2/2     24h
 ```
 
+# No UDP Load-Balancer, No IPv6 Support
+
+A few clouds are still not supporting an UDP load-balancer. And some no IPv6 inbound traffic for k8s.
+Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/master/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short time future and for test purpose.
+
+It could be downloaded from [Eclipse Repository - cf-nat](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-nat/3.0.0/cf-nat-3.0.0.jar). The utility can solve both, the missing  UDP load-balacner and translating IPv6 to IPv4. It uses source-Nating and is therefore limitied in the number of concurrent clients (while concurrent si then defined by the NAT timeout for entries, default 30s).
+
+```
+java -jar cf-nat-3.0.0.jar [<local-ipv6-address>]:5784 <local-ipv4-address>:5784 -- node1.coap.cluster:5784 node2.coap.cluster:5784 node3.coap.cluster:5784 -x
+```
  
-  
+Using a [unix-systemd-service](https://github.com/eclipse/californium/wiki/Californium-as-old-style-unix-systemd-service) will then provide the "availability".
+
+**Note:** this fallback solution is not intended to be used for midterm. It doesn't support scaling the replicas or changing the pod's nodes. But to overcome the gap in UDP/IPv6 support for a short time, especially for testing, is not too bad.
