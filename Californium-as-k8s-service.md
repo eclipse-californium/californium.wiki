@@ -63,9 +63,10 @@ assuming, the current directory contains the `CaliforniumReceivetest3.properties
 ```
 > docker images
 
-REPOSITORY                                                 TAG           IMAGE ID       CREATED        SIZE
-cf-extserver-jdk11-slim                 <none>        3ccce28488f0   About a minute ago   234MB
-openjdk                                              11-jre-slim   8f0967480f22   13 days ago    228MB
+REPOSITORY                TAG           IMAGE ID       CREATED              SIZE
+cf-extserver-jdk11-slim   3.1.0.3       c0d6a1759bb1   About a minute ago   234MB
+openjdk                   11-jre-slim   8f0967480f22   13 days ago          228MB
+
 ```
 
 # k8s
@@ -196,7 +197,7 @@ The first step to use such a cloud container registry is to login.
 > docker login <cloud-registry>
 ```
 
-The second step is to tag the container image.
+The second step is to tag the container image for the cloud registry.
 
 ```
 > docker image tag cf-extserver-jdk11-slim   <cloud-registry>/cf-extserver-jdk11-slim
@@ -207,7 +208,7 @@ That creates a tag, which includes the destination registry as well. Now push th
 ```
 > docker push <cloud-registry>/cf-extserver-jdk11-slim
 
-The push refers to repository [<cloud-registry/cf-extserver-jdk11-slim]
+The push refers to repository [<cloud-registry>/cf-extserver-jdk11-slim]
 a4755a33520c: Pushing [==========================================>        ]  4.982MB/5.814MB
 91fcaa0388e6: Pushed 
 0ad9879de3af: Layer already exists 
@@ -220,4 +221,6 @@ It's also possible to build and tag in one step:
 > docker build . -t <cloud-registry>/cf-extserver-jdk11-slim -f service/Dockerfile
 ```
 
-Now the container image is pushed in the registry.  
+# k8s access Container Registry
+
+Now the container image is pushed in the cloud-registry, the k8s deployment .  
