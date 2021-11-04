@@ -90,8 +90,11 @@ spec:
 
 (See [k8s](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8s.yaml).)
  
-describes the external view: it creates a load-balancer and exposes the ports of the container.  Such a 
+describes the external view: it creates a load-balancer and exposes the ports of the container.  Such a description is "applied" to k8s using 
 
+```
+kubectl apply -f k8s.yaml
+```
 
 To define the application, a deployment is used
 
@@ -135,48 +138,7 @@ spec:
               name: cf-extserver-config
               key:  kubectl_token
               optional: true
-        - name: KUBECTL_HOST
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  kubectl_host
-              optional: true
-        - name: KUBECTL_NAMESPACE
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  kubectl_namespace
-              optional: true
-        - name: KUBECTL_SELECTOR
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  kubectl_selector
-              optional: true
-        - name: KUBECTL_SELECTOR_LABEL
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  kubectl_selector_label
-              optional: true
-        - name: KUBECTL_NODE_ID
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  kubectl_node_id
-              optional: true
-        - name: DTLS_CID_MGMT_IDENTITY
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  dtls_cid_mgmt_identity
-              optional: true
-        - name: DTLS_CID_MGMT_SECRET_BASE64
-          valueFrom:
-            secretKeyRef:
-              name: cf-extserver-config
-              key:  dtls_cid_mgmt_secret_base64
-              optional: true
+              ...
         ports:
         - name: cf-coap2
           containerPort: 5783
@@ -207,4 +169,22 @@ spec:
 
 (See [k8sa](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8sa.yaml).)
 
- This describes application with some configuration (env), the internal exposed network and how to check the container for readiness. Usually, the container image to load is also contained here.  
+ This describes the application with some configuration (env), the internal exposed network and how to check the container for readiness. Usually, the container image to load is also contained here. But in the example service the image is applied separate to the deployment. The description of the deployment is also applied.
+
+```
+kubectl apply -f k8sa.yaml
+```
+
+# Container Registry
+
+Before we apply the container image to be used for the deployment, one important step is to push that to a accessible  container registry. A k8s cloud service will not be able to load such a container from your local machine.
+
+Usually cloud provider offers you a container registry as well. And it may be considered, that the configuration is easier, if you use that provided registry of your provider.
+
+The first step to use such a cloud container registry is to login.
+
+```
+docker login <registry>
+```
+
+ 
