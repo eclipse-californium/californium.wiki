@@ -378,4 +378,20 @@ for local deployment (using microk8s).
 
 For a cloud deployment, adapt [deplay_k8s_cloud.sh](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server/service/deplay_k8s_cloud.sh) with your values and use that.
 
+Additionally, the `deploy_k8s.sh` script uses a namespace in order to address all components of that service by adding `-n <namespace>`. The default is "cali".
+
+```
+> kubectl --context=<cloud> -n cali get all
+NAME                   READY   STATUS    RESTARTS   AGE
+pod/cf-extserver-a-0   1/1     Running   0          24h
+pod/cf-extserver-a-1   1/1     Running   0          24h
+
+NAME                   TYPE           CLUSTER-IP     EXTERNAL-IP    PORT(S)                         AGE
+service/cf-extserver   LoadBalancer   ???  ???   5783:30783/UDP,5784:30784/UDP   24h
+
+NAME                              READY   AGE
+statefulset.apps/cf-extserver-a   2/2     24h
+```
+
+ 
   
