@@ -244,7 +244,7 @@ logpath  = /home/cali/logs/ban.log
 maxretry = 3
 ``` 
 
-and copy [cali2fail.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf) into folder "/etc/fail2ban/jailr.d". That applies the before defined filter to the "ban.log" and "jails"  `<HOST>` on 3 failures within the last 5 minutes for 30 minutes.
+and copy [cali2fail.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf) into folder "/etc/fail2ban/jailr.d". That applies the before defined filter to the "ban.log" and "jails"  `<HOST>` on 3 failures within the last 5 (300s) minutes for 30 minutes (1800s).
 
 To check the jail, use
 
