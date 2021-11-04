@@ -19,7 +19,7 @@ OpenJDK Runtime Environment (build 1.8.0_265-8u265-b01-0ubuntu2~18.04-b01)
 OpenJDK 64-Bit Server VM (build 25.265-b01, mixed mode)
 ```
 
-The variant and version may vary, but usually all from java "1.7" on will do it and all variants (jre or jdk, may be headless) will work. If the command fails, the error message usually contains the information what to do. Using Ubuntu 18.04 LTS you may install it with:
+The variant and version may vary, but usually all from java "1.7" on will do it and all variants (jre or jdk, maybe headless) will work. If the command fails, the error message usually contains the information what to do. Using Ubuntu 18.04 LTS you may install it with:
 
 ```
 sudo apt install openjdk-8-jre-headless
