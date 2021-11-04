@@ -4,24 +4,25 @@ A [k8s](https://kubernetes.io/) application is provided as [containers](https://
 
 This page is not intended to be a "step by step" tutorial. It rather provides an overview of steps, which must be followed, usually amended by the tutorial a cloud provider offers to us the managed [k8s](https://kubernetes.io/) there. Some cloud  providers offers also complete tool-chains, so the approach may differ a lot.
 
-# Containers
+# Container Images
 
-Using Californium as Container requires some tools to build such a container. One common tool is [docker](https://www.docker.com/). You find [installation instructions here](https://docs.docker.com/engine/install).
+Using Californium as Container requires some tools to build a container image. One common tool is [docker](https://www.docker.com/). You find [installation instructions here](https://docs.docker.com/engine/install).
 
-Each Container is described by a [Dockerfile](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/Dockerfile). Californium requires a java runtime to be executed, so the easiest way is to start with that in the Dockerfile:
+Each Container image is described by a [Dockerfile](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/Dockerfile). Californium requires a java runtime to be executed, so the easiest way is to start with that in the Dockerfile:
 
 ```
 FROM docker.io/openjdk:11-jre-slim
 ```
 
-After that, prepare a folder and copy the Californium jar together with adjusted Californium3???.properties into the Container.
+After that, a folder is prepared and the Californium jar together with adjusted Californium3???.properties and a file with the build-number ".service/build" is copied into the Container's prepared folder.
 
 ```
 RUN mkdir /opt/app
-COPY ./service/build ./CaliforniumReceivetest3.properties ./target/cf-extplugtest-server-3.0.0.jar /opt/app/
+COPY ./service/build ./CaliforniumReceivetest3.properties /opt/app/
+COPY ./target/cf-extplugtest-server-3.0.0.jar /opt/app/cf-extplugtest-server.jar
 ```
 
-The define the network interface:
+Then define the network interface:
 
 ```
 #EXPOSE 5683/udp
@@ -46,7 +47,7 @@ Finally, the java process is started with
 
 ```
 WORKDIR /opt/app
-CMD ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75", "-jar", "./cf-extplugtest-server-3.0.0.jar", "--no-plugtest", "--no-tcp", "--benchmark", "--k8s-dtls-cluster", ":5784;:5884;5884", "--k8s-monitor", ":8080", "--k8s-restore", ":5884"]
+CMD ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75", "-jar", "./cf-extplugtest-server.jar", "--no-plugtest", "--no-tcp", "--benchmark", "--k8s-dtls-cluster", ":5784;:5884;5884", "--k8s-monitor", ":8080", "--k8s-restore", ":5884"]
 ```
 
 (See [cf-extplugtest-server](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server) for further details.)
@@ -54,10 +55,18 @@ CMD ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75", "-jar", "./c
 To create the container from that Dockerfile, execute
 
 ```
-docker build . -f service/Dockerfile
+> docker build . -t cf-extserver-jdk11-slim -f service/Dockerfile
 ```
 
 assuming, the current directory contains the `CaliforniumReceivetest3.properties` a `service` folder with the Dockerfile, and a `target` folder with the Californium jar. If all works well, you now have a Container in your local docker installation.
+
+```
+> docker images
+
+REPOSITORY                                                 TAG           IMAGE ID       CREATED        SIZE
+cf-extserver-jdk11-slim                 <none>        3ccce28488f0   About a minute ago   234MB
+openjdk                                              11-jre-slim   8f0967480f22   13 days ago    228MB
+```
 
 # k8s
 
@@ -93,7 +102,7 @@ spec:
 describes the external view: it creates a load-balancer and exposes the ports of the container.  Such a description is "applied" to k8s using 
 
 ```
-kubectl apply -f k8s.yaml
+> kubectl apply -f k8s.yaml
 ```
 
 To define the application, a deployment is used
@@ -172,7 +181,7 @@ spec:
  This describes the application with some configuration (env), the internal exposed network and how to check the container for readiness. Usually, the container image to load is also contained here. But in the example service the image is applied separate to the deployment. The description of the deployment is also applied.
 
 ```
-kubectl apply -f k8sa.yaml
+> kubectl apply -f k8sa.yaml
 ```
 
 # Container Registry
@@ -184,7 +193,31 @@ Usually cloud provider offers you a container registry as well. And it may be co
 The first step to use such a cloud container registry is to login.
 
 ```
-docker login <registry>
+> docker login <cloud-registry>
 ```
 
- 
+The second step is to tag the container image.
+
+```
+> docker image tag cf-extserver-jdk11-slim   <cloud-registry>/cf-extserver-jdk11-slim
+```
+
+That creates a tag, which includes the destination registry as well. Now push that image to the cloud-registry
+
+```
+> docker push <cloud-registry>/cf-extserver-jdk11-slim
+
+The push refers to repository [<cloud-registry/cf-extserver-jdk11-slim]
+a4755a33520c: Pushing [==========================================>        ]  4.982MB/5.814MB
+91fcaa0388e6: Pushed 
+0ad9879de3af: Layer already exists 
+...
+```
+
+It's also possible to build and tag in one step:
+
+```
+> docker build . -t <cloud-registry>/cf-extserver-jdk11-slim -f service/Dockerfile
+```
+
+Now the container image is pushed in the registry.  
