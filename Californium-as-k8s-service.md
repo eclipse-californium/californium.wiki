@@ -291,7 +291,7 @@ Events:          <none>
 
 # Access Rights
 
-If you try the above procedure, you may get faced several "authorization" issues. One is to allow k8s to access the cloud container-registry. In some clouds that may be the default, some use a simple UI to grant k8s running on the same cloud access to the  container-registry. Others the setup is a little more complex and the cloud providers therefore offer tutorials.
+If you try the above procedure, you may get faced several "authorization" issues. One is to allow k8s to access the cloud container-registry. In some clouds that may be the default, some use a simple UI to grant k8s running on the same cloud access to the  container-registry. Other's setup is a little more complex and the cloud providers therefore offers tutorials.
 
 The other topic is accessing the k8s REST API from the pods themself. Californium lists all sibling pods using 
 
