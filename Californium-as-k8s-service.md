@@ -14,7 +14,7 @@ Each Container image is described by a [Dockerfile](https://github.com/eclipse/c
 FROM docker.io/openjdk:11-jre-slim
 ```
 
-After that, a folder is prepared and the Californium jar together with adjusted Californium3???.properties and a file with the build-number ".service/build" is copied into the Container's prepared folder.
+After that, a folder is prepared and the Californium jar together with adjusted Californium3???.properties (file with configuration values for Californium) and a file with the build-number "./service/build" (only used by the cf-extplugtest-server to check the current version of the container) is copied into the Container's prepared folder.
 
 ```
 RUN mkdir /opt/app
@@ -39,8 +39,8 @@ EXPOSE 8080/tcp
 ```
 
 CoAP uses `5683` and `5684` as default ports. The main protocol is `UDP`, `TCP` is only implemented experimental.
-The examples only exposes  `5783/udp` and `5784/udp`, because the extended-plugtest-server is listening on these interfaces.
-`5884/udp` is used for Californium internal CID cluster support, `5884/tcp` to download credentials for dtls graceful restart.
+The examples only exposes  `5783/udp` and `5784/udp`, because the `cf-extplugtest-server` is listening on these interfaces.
+`5884/udp` is used for Californium's internal DTLS CID cluster support, `5884/tcp` to download credentials for the DTLS graceful restart.
 And `8080/tcp` used by k8s for liveness and readiness checks.
 
 Finally, the java process is started with
@@ -73,7 +73,7 @@ openjdk                   11-jre-slim   8f0967480f22   13 days ago          228M
 
 Depending on your usage, you may install a local k8s implementation, e.g. [minikube](https://kubernetes.io/de/docs/setup/minikube/) or [microk8s](https://microk8s.io/). Or you use a managed k8s of your cloud provider.
 
-To deploy your application then on a k8s, you may use [kubectl](https://kubernetes.io/docs/reference/kubectl/overview/) to apply the descriptions of several components. Starting with the service itself,
+To deploy your application on a k8s, you may use [kubectl](https://kubernetes.io/docs/reference/kubectl/overview/) to apply the descriptions of several components. Starting with the service itself,
 
 ```
 apiVersion: v1
@@ -100,13 +100,13 @@ spec:
 
 (See [k8s](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8s.yaml).)
  
-describes the external view: it creates a load-balancer and exposes the ports of the container.  Such a description is "applied" to k8s using 
+describes the external view: it creates a load-balancer and exposes the ports of the container. The description is given in yaml and is "applied" to k8s using 
 
 ```
 > kubectl apply -f k8s.yaml
 ```
 
-To define the application, a deployment (here a statefulset) is used
+To define the application, the example uses a `StatefulSet`
 
 ```
 apiVersion: apps/v1
@@ -187,9 +187,9 @@ spec:
 
 # Container Registry
 
-Before we apply the container image to be used for the deployment, one important step is to push that to a accessible  container registry. A k8s cloud service will not be able to load such a container from your local machine.
+Before we apply the container image to be used for the application, one important step is to push that from the local docker installation to an accessible  container registry. A k8s cloud service will not be able to load such a container from your local machine.
 
-Usually cloud provider offers you a container registry as well. And it may be considered, that the configuration is easier, if you use that provided registry of your provider.
+Usually cloud provider offers you a container registry as well. Or you use other container registry offerings as [Docker Hub](https://hub.docker.com/) or some offers of in your providers marketplace. 
 
 The first step to use such a cloud container registry is to login.
 
@@ -240,7 +240,7 @@ Status: Image is up to date for <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
 <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
 ```
 
-and so
+and so 
 
 ```
 > kubectl patch statefulset cf-extserver-a --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value":"<cloud-registry>/cf-extserver-jdk11-slim@sha256:735f6b401ab66cc74cd351508e72bd4b06029850dfdd8574483be55660918a9a"}]'
@@ -292,6 +292,8 @@ Events:          <none>
 # Access Rights
 
 If you try the above procedure, you may get faced several "authorization" issues. One is to allow k8s to access the cloud container-registry. In some clouds that may be the default, some use a simple UI to grant k8s running on the same cloud access to the  container-registry. Other's setup is a little more complex and the cloud providers therefore offers tutorials.
+
+If the container registry is separated, you may need to [setup k8s](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/) with the proper credentials to access that registry.
 
 The other topic is accessing the k8s REST API from the pods themself. Californium lists all sibling pods using 
 
@@ -393,6 +395,14 @@ NAME                              READY   AGE
 statefulset.apps/cf-extserver-a   2/2     24h
 ```
 
+# Remove It
+
+Using a namespace comes also with the benefit, to delete all just be deleting the namespace
+
+```
+> kubectl --context=<cloud> delete namespace cali 
+```
+
 # No UDP Load-Balancer, No IPv6 Support
 
 A few clouds are still not supporting an UDP load-balancer. And some no IPv6 inbound traffic for k8s.
@@ -407,3 +417,9 @@ java -jar cf-nat-3.0.0.jar [<local-ipv6-address>]:5784 <local-ipv4-address>:5784
 Using a [unix-systemd-service](https://github.com/eclipse/californium/wiki/Californium-as-old-style-unix-systemd-service) will then provide the "availability".
 
 **Note:** this fallback solution is not intended to be used for midterm. It doesn't support scaling the replicas or changing the pod's nodes. But to overcome the gap in UDP/IPv6 support for a short time, especially for testing, is not too bad.
+
+# k8s - Standardized
+
+Not only the UDP or IPv6 may be missing. Testing several managed k8s cloud providers, especially the used security systems seems sometimes to require very deep knowledge. In some  managed k8s it seems that accessing the internal DNS (e.g. "kubernetes.default.svc") is considered as advanced and requires some extra steps. Or traffic between the pods doesn't work "out-of-the-box". 
+
+let's see, how that evolves.   
