@@ -30,9 +30,7 @@ Then define the network interface:
 #EXPOSE 5684/udp
 #EXPOSE 5684/tcp
 EXPOSE 5783/udp
-#EXPOSE 5783/tcp
 EXPOSE 5784/udp
-#EXPOSE 5784/tcp
 EXPOSE 5884/udp
 EXPOSE 5884/tcp
 EXPOSE 8080/tcp
