@@ -2,7 +2,9 @@
 
 Yes, there are more modern service types out, but I still prefer the plain systemd. It requires some more steps, but it has close to no uncontrolled dependencies and runs very efficiently. Nevertheless, if someone else want to publish an other setup, feel free to contribute it.
 
-## Requirements
+## Manual Installation
+
+### Requirements
 
 As mention above, one of my reasons for using a unix systemd service is, it requires nearly nothing else.
 Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.7". I mainly use "1.8" and "java 11". The installation of that Java depends on your unix distribution. Some came with an already installed java. Therefore first check, if it's already install executing 
@@ -31,7 +33,7 @@ sudo apt install openjdk-11-jre-headless
 
 and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.0.0). The [cf-plugtest-server-3.0.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) is also available for download.
 
-## Preparation
+### Preparation
 
 For a systemd service it's a good practice, to run it as "no root, no login user". Therefore add such a user "cali" to your system.
 
@@ -39,7 +41,7 @@ For a systemd service it's a good practice, to run it as "no root, no login user
 sudo adduser --system --home /home/cali --disabled-login cali
 ```
  
-([Download template to copy lines from](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
+([Download template to copy lines from](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
 
 Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination
@@ -82,7 +84,8 @@ Depending on the number of connectors, the value of `TasksMax` in the service de
 
 **Note:** the number of connectors is not the number of connections. A connector can run many connections and doesn't require to use a high number of tasks.  
 
-Adjust the size of the java heap according your needs.
+**Note:** `-XX:MaxRAMPercentage=75` is supported from java 11 on. For older java versions please adjust the size  of the java heap according your needs using `-Xmx`, e.g. `-Xmx1000m`.
+
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
 
 ```
@@ -90,6 +93,39 @@ sudo systemctl daemon-reload
 ```
 
 to update systemd with the new service.
+
+## `Cloud-Init` - Automatic Cloud VM Installation
+
+If you want to install Californium in a cloud vm, some providers supports [cloud-init](https://cloudinit.readthedocs.io/en/latest/), which makes it easier to define an automatic installation. How that is applied and which additional steps must be take, depends on your provider.
+
+```
+package_upgrade: true
+
+packages:
+ - openjdk-17-jre-headless
+ - fail2ban
+
+users:
+ - name: cali
+   gecos: (Cf) Californium Server
+   lock_passwd: true
+   no_user_group: true
+
+runcmd:
+ - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cali.service", -O, "/etc/systemd/system/cali.service" ]
+ - [ wget, "https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar", -O, "/home/cali/cf-plugtest-server-update.jar" ]
+ - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-plugtest-server/src/main/resources/logback.xml", -O, "/home/cali/logback.xml" ]
+ - [ systemctl, start, cali ]
+ - [ systemctl, enable, cali ]
+ - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf", -O, "/etc/fail2ban/jail.d/cali2fail.conf" ]
+ - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali.conf", -O, "/etc/fail2ban/filter.d/cali.conf" ]
+ - [ systemctl, restart, fail2ban ]
+
+```
+
+[cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-conifg.yaml)
+
+This updates all packages, installs a java runtime and [fail2ban](fail2ban). It the follows the manual installation, copying files and configuring the systemd service. The used files are downloaded from this git repository and the [Eclipse Release Repository](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
 
 ## Handling of the "cali.service"
 
