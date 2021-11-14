@@ -12,6 +12,8 @@
 
 # General
 
+[Logs and IP Capturing ‐ How To Provide The Right Information](Logs-and-IP-Capturing-‐-How-To-Provide-The-Right-Information)
+
 [DTLS 1.2 based firewall](DTLS-1.2-based-firewall)
 
 [DTLS 1.2 connection ID bypassing NATs](DTLS-1.2-connection-ID-bypassing-NATs)
