@@ -2,18 +2,18 @@
 
 # Resources
 
-[Links to research information about CoAP and DTLS 1.2](Links to research information about CoAP and DTLS 1.2)
+[Links to research information about CoAP and DTLS 1.2](Links-to-research-information-about-CoAP-and-DTLS-1.2)
 
 # Installation
 
-[Californium as old style unix systemd service](Californium as old style unix systemd service)
+[Californium as old style unix systemd service](Californium-as-old-style-unix-systemd-service)
 
-[Californium as k8s service](Californium as k8s service)
+[Californium as k8s service](Californium-as-k8s-service)
 
 # General
 
-[DTLS 1.2 based firewall](DTLS 1.2 based firewall)
+[DTLS 1.2 based firewall](DTLS-1.2-based-firewall)
 
-[DTLS 1.2 connection ID bypassing NATs](DTLS 1.2 connection ID bypassing NATs)
+[DTLS 1.2 connection ID bypassing NATs](DTLS-1.2-connection-ID-bypassing-NATs)
 
-[DTLS 1.2 connection ID based load balancer](DTLS 1.2 connection ID based load balancer)
+[DTLS 1.2 connection ID based load balancer](DTLS-1.2-connection-ID-based-load-balancer)
