@@ -129,7 +129,7 @@ This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It
 
 ### Installation on exoscale cloud
 
-[deploy-exo.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy-exo.sh)
+[deploy_exo.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_exo.sh)
 
 This script uses the exoscale cli to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar).
 
@@ -137,7 +137,7 @@ For further instructions see the comments in that script.
 
 ### Installation on digitalocean cloud
 
-[deploy-do.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy-do.sh)
+[deploy_do.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_do.sh)
 
 This script uses the digitalocean cli to create a compute droplet and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
 
