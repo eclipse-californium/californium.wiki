@@ -123,9 +123,9 @@ runcmd:
 
 ```
 
-[cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-conifg.yaml)
+[cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-config.yaml)
 
-This updates all packages, installs a java runtime and [fail2ban](fail2ban). It the follows the manual installation, copying files and configuring the systemd service. The used files are downloaded from this git repository and the [Eclipse Release Repository](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
+This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It the follows the manual installation, copying files and configuring the systemd service. The used files are downloaded from this git repository and the [Eclipse Release Repository](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
 
 ## Handling of the "cali.service"
 
