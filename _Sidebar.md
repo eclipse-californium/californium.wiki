@@ -2,7 +2,7 @@
 
 # Resources
 
-[Links to research information about CoAP and DTLS 1.2](Links-to-research-information-about-CoAP-and-DTLS-1.2)
+[Links to research information about CoAP and DTLS 1.2](Links-to-CoAP-or-DTLS-1.2-research-information)
 
 # Installation
 
