@@ -42,10 +42,10 @@ sudo adduser --system --home /home/cali --disabled-login cali
 ([Download template to copy lines from](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
 
 Check, if "/home/cali" have been created successfully.
-Now move the californium.jar into the "/home/cali" folder using "cf-extplugtest-server-update.jar" as destination
+Now move the californium.jar into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination
 
 ```
-sudo mv cf-plugtest-server-???.jar /home/cali/cf-extplugtest-server-update.jar
+sudo mv cf-plugtest-server-???.jar /home/cali/cf-plugtest-server-update.jar
 ```
 
 (Don't forget to replace the ??? with your version.)
@@ -53,7 +53,7 @@ Create a service configuration file "cali.service"
 
 ```
 [Unit]
-Description=Californium Test Server
+Description=Californium Plugtest Server
 BindsTo=network-online.target
 After=network-online.target
 RequiresMountsFor=/home
@@ -63,10 +63,10 @@ Type=simple
 TasksMax=256
 User=cali
 WorkingDirectory=/home/cali
-Environment="JAR=cf-extplugtest-server.jar"
+Environment="JAR=cf-plugtest-server.jar"
 Environment="ARGS=--no-loopback --store-file=connections.bin --store-max-age=24 --store-password64=TDNLOmJTWi13JUs/YGdvNA=="
-Environment="OPTS=-XX:+UseG1GC -Xmx1600m -Dlogback.configurationFile=./logback.xml"
-ExecStartPre=/bin/cp -u cf-extplugtest-server-update.jar cf-extplugtest-server.jar
+Environment="OPTS=-XX:MaxRAMPercentage=75 -Dlogback.configurationFile=./logback.xml"
+ExecStartPre=/bin/cp -u cf-plugtest-server-update.jar cf-plugtest-server.jar
 ExecStart=/usr/bin/java $OPTS -jar ${JAR} $ARGS
 RestartSec=10
 Restart=always
@@ -76,7 +76,7 @@ OOMPolicy=stop
 WantedBy=multi-user.target
 ```
 
-[Download "cali.service" file](https://raw.githubusercontent.com/eclipse/californium/master/demo-apps/cf-unix-setup/src/main/resources/cali.service)
+[Download "cali.service" file](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cali.service)
 
 Depending on the number of connectors, the value of `TasksMax` in the service description must be adapted. There may be also a limit of  `TasksMax` from the machine it runs on. Especially, if a container solution is used instead of VM.  Check, if  "/proc/user_beancounters" is available, and if so, check the number of "numproc". The required number depends also from the used configuration value in the "Californium???3.properties". Check the values for receiving and sending threads per connector.  
 
@@ -133,10 +133,10 @@ sudo systemctl disable cali
 
 ## Apply jar updates
 
-Move the updated californium.jar into the "/home/cali" folder using "cf-extplugtest-server-update.jar" as destination
+Move the updated californium.jar into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination
 
 ```
-sudo mv cf-plugtest-server-???.jar /home/cali/cf-extplugtest-server-update.jar
+sudo mv cf-plugtest-server-???.jar /home/cali/cf-plugtest-server-update.jar
 ```
 
 Restart the service
@@ -145,7 +145,7 @@ Restart the service
 sudo systemctl restart cali
 ```
 
-If "cf-extplugtest-server.jar" is updated in-place when running,  that my cause unintended exceptions, which prevents Californium from successfully gracefull-restart of the dtls state.  Therefore the "cf-extplugtest-server-update.jar" is used for staging and copied to "cf-extplugtest-server.jar" on (re-)starting the service.
+If "cf-plugtest-server.jar" is updated in-place when running,  that my cause unintended exceptions, which prevents Californium from successfully gracefull-restart of the dtls state.  Therefore the "cf-plugtest-server-update.jar" is used for staging and copied to "cf-plugtest-server.jar" on (re-)starting the service.
 
 ## Hardening - already done by systemd
 
@@ -217,7 +217,7 @@ before = common.conf
 failregex = Ban:\s+<HOST>
 ``` 
 
-and copy [cali.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali.conf) into folder "/etc/fail2ban/filter.d". That selects the `<HOST>` after the tag "Ban:".
+and copy [cali.conf](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali.conf) into folder "/etc/fail2ban/filter.d". That selects the `<HOST>` after the tag "Ban:".
 
 Then create a jail:
 
@@ -244,7 +244,7 @@ logpath  = /home/cali/logs/ban.log
 maxretry = 3
 ``` 
 
-and copy [cali2fail.conf](https://github.com/eclipse/californium/blob/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf) into folder "/etc/fail2ban/jailr.d". That applies the before defined filter to the "ban.log" and "jails"  `<HOST>` on 3 failures within the last 5 (300s) minutes for 30 minutes (1800s).
+and copy [cali2fail.conf](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/fail2ban/cali2fail.conf) into folder "/etc/fail2ban/jail.d". That applies the before defined filter to the "ban.log" and "jails"  `<HOST>` on 3 failures within the last 5 (300s) minutes for 30 minutes (1800s).
 
 To check the jail, use
 
@@ -261,7 +261,3 @@ Status for the jail: cali-udp
    |- Total banned:	7
    `- Banned IP list:	
 ``` 
-
-
-
- 
