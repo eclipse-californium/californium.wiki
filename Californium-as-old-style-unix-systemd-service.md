@@ -139,7 +139,7 @@ For further instructions see the comments in that script.
 
 ### Installation on DigitalOcean cloud
 
-[DigitalOcean](https://www.digitalocean.com/)
+[DigitalOcean - The developer cloud](https://www.digitalocean.com/)
 
 [deploy_do.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_do.sh)
 
