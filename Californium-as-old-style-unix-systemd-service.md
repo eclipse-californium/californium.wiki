@@ -167,7 +167,7 @@ For further instructions see the comments in that script.
 
 ### Installation on Azure Cloud
 
-[Azure - The innovate-anywhere, create-anything cloud](https://azure.microsoft.com)
+[Azure - Cloud-Computing-Service](https://azure.microsoft.com)
 
 [deploy_azure.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_azure.sh)
 
