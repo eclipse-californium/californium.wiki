@@ -105,6 +105,8 @@ packages:
  - openjdk-17-jre-headless
  - fail2ban
 
+disable_root: false
+
 users:
  - name: cali
    gecos: (Cf) Californium Server
@@ -133,7 +135,7 @@ This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It
 
 [deploy_exo.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_exo.sh)
 
-This script uses the exoscale cli to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar).
+This script uses the exoscale cli (exo) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar).
 
 Features: IPv4, IPv6, Firewall
 
@@ -145,7 +147,7 @@ For further instructions see the comments in that script.
 
 [deploy_do.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_do.sh)
 
-This script uses the digitalocean cli to create a compute droplet and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
+This script uses the digitalocean cli (doctl) to create a compute droplet and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
 
 Features: IPv4, IPv6, Firewall
 
@@ -158,6 +160,18 @@ For further instructions see the comments in that script.
 [deploy_gcloud.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_gcloud.sh)
 
 This script uses the google cloud API (gcloud) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
+
+Features: IPv4, Firewall
+
+For further instructions see the comments in that script.
+
+### Installation on Azure Cloud
+
+[Azure - The innovate-anywhere, create-anything cloud](https://azure.microsoft.com)
+
+[deploy_azure.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_azure.sh)
+
+This script uses the azure cloud API (az) to create a vm and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.0.0/cf-plugtest-server-3.0.0.jar) 
 
 Features: IPv4, Firewall
 
