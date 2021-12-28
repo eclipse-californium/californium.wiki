@@ -100,13 +100,17 @@ Very popular IoT search engine. Free and advanced plans. Offers APIs for automat
 
 [Shadowserver - CoAP Scan](https://scan.shadowserver.org/coap/)
 
-Own basic research:
+### Own basic research (End of 2021)
 
-Using about 40.000 ip-addresses from shodan "coap" search to send GET request and on success DISCOVER request, results in June 2021 in:
+Sending a GET request to all public IPv4 addresses and port 5683 results in 317509 peers sending back a coap response. The size of that responses is accumulated in this statistic:  
 
 ```
-all: 37429, avg.: 349, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 991, 95%: 991, max.: 1294
+avg.: 338.17, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 983, 95%: 991, max.: 2029
 ```
 
-The average coap-message size is 350 bytes, the median is 143 bytes.
- 
+The average response size is 338 bytes, the median is 143 bytes.
+
+Sending a `ClientHello` request to all public IPv4 addresses and port 5684 results in 1330 peers sending back a `HelloVerifyRequest` or `ServerHello`. That's only about 4%%.
+
+
+
