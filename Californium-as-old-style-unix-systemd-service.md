@@ -347,3 +347,5 @@ Status for the jail: cali-udp
    |- Total banned:	7
    `- Banned IP list:	
 ``` 
+
+(If fail2ban is started before the "ban.log" is available, it fails. Just restart it with `sudo systemctl restart fail2ban`should fix it.)
