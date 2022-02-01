@@ -100,17 +100,26 @@ Very popular IoT search engine. Free and advanced plans. Offers APIs for automat
 
 [Shadowserver - CoAP Scan](https://scan.shadowserver.org/coap/)
 
-### Own basic research (End of 2021)
+### Own basic research
 
-Sending a GET request to all public IPv4 addresses and port 5683 results in 317509 peers sending back a coap response. The size of that responses is accumulated in this statistic:  
+The tests are done by sending a GET request to all public IPv4 addresses at port 5683 to check for CoAP servers. If a response is received back the server is counted and the size of the response  is accumulated in a statistic. Additionally a `ClientHello` is sent to all public IPv4 addresses at port 5684 to check for DTLS servers. If a `HelloVerifyRequest` or `ServerHello` is received back, then the server is counted.
 
+(End of December 2021)
 ```
+dtls: 1330
+coap: 317509
+
 avg.: 338.17, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 983, 95%: 991, max.: 2029
 ```
 
-The average response size is 338 bytes, the median is 143 bytes.
+The average response size is 338 bytes, the median is 143 bytes. The ratio of 1330 to 317509 is about 4%%
 
-Sending a `ClientHello` request to all public IPv4 addresses and port 5684 results in 1330 peers sending back a `HelloVerifyRequest` or `ServerHello`. That's only about 4%%.
+(End of January 2022)
 
+```
+dtls: 1443
+coap: 344121
 
+avg.: 341.01, 5%: 7, 10%: 7, 50%: 143, 75%: 519, 90%: 767, 95%: 991, max.: 2029
+```
 
