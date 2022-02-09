@@ -43,6 +43,8 @@ In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to sen
 
 [NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=DTLS&search_type=all)
 
+[CISA UDP-Based Amplification Attacks](https://www.cisa.gov/uscert/ncas/alerts/TA14-017A)
+
 ["the coap protocol is the next big thing for ddos attacks"](https://www.zdnet.com/article/the-coap-protocol-is-the-next-big-thing-for-ddos-attacks/)
 
 [The Fragility of Industrial IoT’s Data Backbone](https://documents.trendmicro.com/assets/white_papers/wp-the-fragility-of-industrial-IoTs-data-backbone.pdf?v1)
