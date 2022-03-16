@@ -10,6 +10,8 @@
 
 [wiki](https://github.com/core-wg/wiki/wiki)
 
+[iana](https://www.iana.org/assignments/core-parameters/core-parameters.xhtml)
+
 [Constrained Application Protocol (CoAP): Corrections and Clarifications](https://github.com/core-wg/corrclar)
 
 ### IETF / tls-wg
@@ -17,6 +19,8 @@
 [mail archive](https://mailarchive.ietf.org/arch/browse/tls/)
 
 [github](https://github.com/tlswg)
+
+[iana](https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml)
 
 [wiki](https://github.com/tlswg/tlswg-wiki)
 
