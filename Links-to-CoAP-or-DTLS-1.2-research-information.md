@@ -41,6 +41,10 @@ The benefits from using californium comes with many clients at a moderate reques
 
 In my experience, using DTLS 1.2 with CID enables a CAT-NB (NB-IoT) modem to send data encrypted (package < 280 bytes) from sleep-mode (PSM) into the cloud and back in about 4s. That's hard to beat.
 
+[Content Object Security in the Internet of Things: Challenges, Prospects, and Emerging Solutions](http://ilab-pub.imp.fu-berlin.de/papers/gasw-cosit-22.pdf)
+
+Focus on the usage of protocol-translating gateways and hops (coap2coap-proxies). 
+
 ## Security - DTLS / CoAP
 
 [NIST database of known CoAP vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
