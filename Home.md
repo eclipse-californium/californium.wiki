@@ -16,4 +16,4 @@ To go further look at the sidebar on your right.
 
 [Eclipse.Californium Repository - Snapshots](https://repo.eclipse.org/content/repositories/californium-snapshots/org/eclipse/californium)
 
-([Maven Central Repository - Previous Releases 2.7.1](https://search.maven.org/search?q=g:org.eclipse.californium%20v:2.7.1))
+([Maven Central Repository - Previous Releases 2.7.2](https://search.maven.org/search?q=g:org.eclipse.californium%20v:2.7.2))
