@@ -396,7 +396,7 @@ In order to use that larger value, either adjust  `net.core.rmem_default` as wel
 DTLS.RECEIVE_BUFFER_SIZE=1000000
 ```
 
-In the according "Californium3.properties" (or "Californium3??.properties").
+In the according "Californium3.properties" (or "Californium3???.properties").
 
  
 
