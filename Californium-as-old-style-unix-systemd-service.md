@@ -7,7 +7,7 @@ Yes, there are more modern service types out, but I still prefer the plain syste
 ### Requirements
 
 As mention above, one of my reasons for using a unix systemd service is, it requires nearly nothing else.
-Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.7". I mainly use "1.8" and "java 11". The installation of that Java depends on your unix distribution. Some came with an already installed java. Therefore first check, if it's already install executing 
+Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.7". in the meantime, I mainly use "java 11" and "java 17". The installation of that Java depends on your unix distribution. Some came with an already installed java. Therefore first check, if it's already install executing 
 
 ```
 java -version
@@ -16,9 +16,9 @@ java -version
 in a command-line-terminal. If it's already installed, the output will be similar to:
 
 ```
-openjdk version "1.8.0_265"
-OpenJDK Runtime Environment (build 1.8.0_265-8u265-b01-0ubuntu2~18.04-b01)
-OpenJDK 64-Bit Server VM (build 25.265-b01, mixed mode)
+openjdk version "17.0.2" 2022-01-18
+OpenJDK Runtime Environment (build 17.0.2+8-Ubuntu-118.04)
+OpenJDK 64-Bit Server VM (build 17.0.2+8-Ubuntu-118.04, mixed mode, sharing)
 ```
 
 The variant and version may vary, but usually all from java "1.7" on will do it and all variants (jre or jdk, maybe headless) will work. If the command fails, the error message usually contains the information what to do. Using Ubuntu 18.04 LTS you may install it with:
@@ -31,7 +31,15 @@ or
 sudo apt install openjdk-11-jre-headless
 ```
 
-and check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.3.0). The [cf-plugtest-server-3.3.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar) is also available for download.
+On Ubuntu 20-04 LTS also
+
+```
+sudo apt install openjdk-17-jre-headless
+```
+
+works.
+
+Check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.4.0). The [cf-plugtest-server-3.4.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar) is also available for download.
 
 ### Preparation
 
@@ -86,6 +94,8 @@ Depending on the number of connectors, the value of `TasksMax` in the service de
 
 **Note:** `-XX:MaxRAMPercentage=75` is supported from java 11 on. For older java versions please adjust the size  of the java heap according your needs using `-Xmx`, e.g. `-Xmx1000m`.
 
+**Note:** `-XX:UseZGC` from java 17 on lowers slightly the peek performance, but also has no "GC coffee breaks" :-).
+
 Copy the "cali.service" file into the "/etc/systemd/system" folder. Use 
 
 ```
@@ -115,7 +125,7 @@ users:
 
 runcmd:
  - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cali.service", -O, "/etc/systemd/system/cali.service" ]
- - [ wget, "https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar", -O, "/home/cali/cf-plugtest-server-update.jar" ]
+ - [ wget, "https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar", -O, "/home/cali/cf-plugtest-server-update.jar" ]
  - [ wget, "https://github.com/eclipse/californium/raw/master/demo-apps/cf-plugtest-server/src/main/resources/logback.xml", -O, "/home/cali/logback.xml" ]
  - [ systemctl, start, cali ]
  - [ systemctl, enable, cali ]
@@ -127,7 +137,7 @@ runcmd:
 
 [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml)
 
-This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It the follows the manual installation, copying files and configuring the systemd service. The used files are downloaded from this git repository and the [Eclipse Release Repository](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar) 
+This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It the follows the manual installation, copying files and configuring the systemd service. The used files are downloaded from this git repository and the [Eclipse Release Repository](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar) 
 
 ### Installation on Exoscale Cloud
 
@@ -135,7 +145,7 @@ This updates all packages, installs a java runtime and [fail2ban](#fail2ban). It
 
 [deploy_exo.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_exo.sh)
 
-This script uses the exoscale cli (exo) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar).
+This script uses the exoscale cli (exo) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar).
 
 Features: IPv4, IPv6, Firewall
 
@@ -147,7 +157,7 @@ For further instructions see the comments in that script.
 
 [deploy_do.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_do.sh)
 
-This script uses the digitalocean cli (doctl) to create a compute droplet and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar).
+This script uses the digitalocean cli (doctl) to create a compute droplet and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar).
 
 Features: IPv4, IPv6, Firewall
 
@@ -159,7 +169,7 @@ For further instructions see the comments in that script.
 
 [deploy_gcloud.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_gcloud.sh)
 
-This script uses the google cloud API (gcloud) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar). 
+This script uses the google cloud API (gcloud) to create a compute instance and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar). 
 
 Features: IPv4, Firewall
 
@@ -171,7 +181,7 @@ For further instructions see the comments in that script.
 
 [deploy_azure.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_azure.sh)
 
-This script uses the azure cloud API (az) to create a vm and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar). 
+This script uses the azure cloud API (az) to create a vm and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar). 
 
 Features: IPv4, Firewall
 
@@ -183,7 +193,7 @@ For further instructions see the comments in that script.
 
 [deploy_aws.sh](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/deploy_aws.sh)
 
-This script uses the aws API (aws) to create a vm and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.3.0/cf-plugtest-server-3.3.0.jar).
+This script uses the aws API (aws) to create a vm and the [cloud-config.yaml](https://github.com/eclipse/californium/raw/master/demo-apps/cf-unix-setup/src/main/resources/cloud-installs/cloud-config.yaml) to configure and install the [Californium Plugtest Server](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.4.0/cf-plugtest-server-3.4.0.jar).
 
 Features: IPv4, Firewall
 
@@ -361,3 +371,33 @@ Status for the jail: cali-udp
 ``` 
 
 (If fail2ban is started before the "ban.log" is available, it fails. Just restart it with `sudo systemctl restart fail2ban`should fix it.)
+
+## UDP Fine-Tuning
+
+The most linux images are not "out-of-the-box" tuned for a UDP server. Mostly a small receive buffer is configured. That works not that bad, but especially if the work-load goes up, packages my get dropped because the receive buffer is full.
+
+Information about the settings for UDP on Linux can be found in [UDP Linux Manual](https://man7.org/linux/man-pages/man7/udp.7.html) and [Socket Linux Manual](https://man7.org/linux/man-pages/man7/socket.7.html). The most relevant setting in my experience is `net.core.rmem_max`.
+
+```
+> sudo sysctl net.core.rmem_max
+net.core.rmem_max = 212992
+```
+
+Depending on the amount of RAM and number of receiving `CoapEndpoint`s, this value could be enlarged with
+
+```
+> sudo sysctl -w net.core.rmem_max=1000000
+net.core.rmem_max = 1000000
+```
+
+In order to use that larger value, either adjust  `net.core.rmem_default` as well,m or set
+
+```
+DTLS.RECEIVE_BUFFER_SIZE=1000000
+```
+
+In the according "Californium3.properties" (or "Californium3??.properties").
+
+ 
+
+
