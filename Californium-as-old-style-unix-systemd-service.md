@@ -390,7 +390,7 @@ Depending on the amount of RAM and number of receiving `CoapEndpoint`s, this val
 net.core.rmem_max = 1000000
 ```
 
-In order to use that larger value, either adjust  `net.core.rmem_default` as well,m or set
+In order to use that larger value, either adjust  `net.core.rmem_default` as well, or set
 
 ```
 DTLS.RECEIVE_BUFFER_SIZE=1000000
