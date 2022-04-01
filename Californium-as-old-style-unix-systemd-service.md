@@ -379,7 +379,7 @@ The most linux images are not "out-of-the-box" tuned for a UDP server. Mostly a 
 Information about the settings for UDP on Linux can be found in [UDP Linux Manual](https://man7.org/linux/man-pages/man7/udp.7.html) and [Socket Linux Manual](https://man7.org/linux/man-pages/man7/socket.7.html). The most relevant setting in my experience is `net.core.rmem_max`.
 
 ```
-> sudo sysctl net.core.rmem_max
+> sysctl net.core.rmem_max
 net.core.rmem_max = 212992
 ```
 
