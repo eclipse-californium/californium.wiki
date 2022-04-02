@@ -374,7 +374,39 @@ Status for the jail: cali-udp
 
 ## UDP Fine-Tuning
 
-The most linux images are not "out-of-the-box" tuned for a UDP server. Mostly a small receive buffer is configured. That works not that bad, but especially if the work-load goes up, packages my get dropped because the receive buffer is full.
+The most linux images are not "out-of-the-box" tuned for a UDP server. Mostly a small receive buffer is configured. That works not that bad, but especially if the work-load goes up, packages my get dropped because the receive buffer is full. You may check the dropped messages with:
+
+```
+> netstat -u -s
+...
+Udp:
+    71938370 packets received
+    63 packets to unknown port received
+    103853 packet receive errors
+    70954198 packets sent
+    103843 receive buffer errors
+    16 send buffer errors
+    InCsumErrors: 10
+    IgnoredMulti: 15
+...
+```
+
+The value `receive buffer errors` reports the dropped messages. 
+
+With
+ 
+```
+> netstat -u -a -n
+
+...
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+udp        0      0 0.0.0.0:631             0.0.0.0:*                          
+udp        0      0 0.0.0.0:33678           0.0.0.0:*                          
+udp6       0      0 :::5353                 :::*                               
+udp6       0      0 :::40923                :::*        
+...
+```
+you may check the current usage of the buffers.
 
 Information about the settings for UDP on Linux can be found in [UDP Linux Manual](https://man7.org/linux/man-pages/man7/udp.7.html) and [Socket Linux Manual](https://man7.org/linux/man-pages/man7/socket.7.html). The most relevant setting in my experience is `net.core.rmem_max`.
 
@@ -398,6 +430,5 @@ DTLS.RECEIVE_BUFFER_SIZE=1000000
 
 In the according "Californium3.properties" (or "Californium3???.properties").
 
- 
 
 
