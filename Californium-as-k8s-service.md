@@ -8,7 +8,7 @@ This page is not intended to be a "step by step" tutorial. It rather provides an
 
 Using Californium as Container requires some tools to build a container image. One common tool is [docker](https://www.docker.com/). You find [installation instructions here](https://docs.docker.com/engine/install).
 
-Each Container image is described by a [Dockerfile](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/Dockerfile). Californium requires a java runtime to be executed, so the easiest way is to start with that in the Dockerfile:
+Each Container image is described by a [Dockerfile](https://github.com/eclipse/californium/blob/main/demo-apps/cf-extplugtest-server/service/Dockerfile). Californium requires a java runtime to be executed, so the easiest way is to start with that in the Dockerfile:
 
 ```
 FROM docker.io/openjdk:11-jre-slim
@@ -48,7 +48,7 @@ WORKDIR /opt/app
 CMD ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75", "-jar", "./cf-extplugtest-server.jar", "--no-plugtest", "--no-tcp", "--benchmark", "--k8s-dtls-cluster", ":5784;:5884;5884", "--k8s-monitor", ":8080", "--k8s-restore", ":5884"]
 ```
 
-(See [cf-extplugtest-server](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server) for further details.)
+(See [cf-extplugtest-server](https://github.com/eclipse/californium/tree/main/demo-apps/cf-extplugtest-server) for further details.)
 
 To create the container from that Dockerfile, execute
 
@@ -96,7 +96,7 @@ spec:
     protocol: UDP
 ```
 
-(See [k8s](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8s.yaml).)
+(See [k8s](https://github.com/eclipse/californium/blob/main/demo-apps/cf-extplugtest-server/service/k8s.yaml).)
  
 describes the external view: it creates a load-balancer and exposes the ports of the container. The description is given in yaml and is "applied" to k8s using 
 
@@ -175,7 +175,7 @@ spec:
           secretName: cf-extserver-config
  ```
 
-(See [k8sa](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8sa.yaml).)
+(See [k8sa](https://github.com/eclipse/californium/blob/main/demo-apps/cf-extplugtest-server/service/k8sa.yaml).)
 
  This describes the application with some configuration (env), the internal exposed network and how to check the container for readiness. Usually, the container image to load is also contained here. But in the example service the image is applied separate to the deployment. The description of the deployment is also applied.
 
@@ -324,7 +324,7 @@ roleRef:
   apiGroup: ""
 ```
 
-(See [k8s-rbac](https://github.com/eclipse/californium/blob/master/demo-apps/cf-extplugtest-server/service/k8s-rbac.yaml).)
+(See [k8s-rbac](https://github.com/eclipse/californium/blob/main/demo-apps/cf-extplugtest-server/service/k8s-rbac.yaml).)
 
 a "list-pods" role must be applied.
 
@@ -368,7 +368,7 @@ These values are set via a k8s `secret`.
 
 # All Together
 
-For people new to k8s, that's a lot of stuff. Therefore all files to use the extended plugtest server as k8s service are contained in [service](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server/service). The idea is to call it with
+For people new to k8s, that's a lot of stuff. Therefore all files to use the extended plugtest server as k8s service are contained in [service](https://github.com/eclipse/californium/tree/main/demo-apps/cf-extplugtest-server/service). The idea is to call it with
 
 ```
 service/deploy_k8s.sh (install|update0)
@@ -376,7 +376,7 @@ service/deploy_k8s.sh (install|update0)
 
 for local deployment (using microk8s).
 
-For a cloud deployment, adapt [deplay_k8s_cloud.sh](https://github.com/eclipse/californium/tree/master/demo-apps/cf-extplugtest-server/service/deplay_k8s_cloud.sh) with your values and use that.
+For a cloud deployment, adapt [deplay_k8s_cloud.sh](https://github.com/eclipse/californium/tree/main/demo-apps/cf-extplugtest-server/service/deplay_k8s_cloud.sh) with your values and use that.
 
 Additionally, the `deploy_k8s.sh` script uses a namespace in order to address all components of that service by adding `-n <namespace>`. The default is "cali".
 
@@ -404,7 +404,7 @@ Using a namespace comes also with the benefit, to delete all just be deleting th
 # No UDP Load-Balancer, No IPv6 Support
 
 A few clouds are still not supporting an UDP load-balancer. And some no IPv6 inbound traffic for k8s.
-Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/master/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short term and for test purpose.
+Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/main/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short term and for test purpose.
 
 It could be downloaded from [Eclipse Repository - cf-nat](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-nat/3.0.0/cf-nat-3.0.0.jar). The utility can solve both, the missing  UDP load-balacner and translating IPv6 to IPv4. It uses source-Nating and is therefore limitied in the number of concurrent clients (while concurrent si then defined by the NAT timeout for entries, default 30s).
 
