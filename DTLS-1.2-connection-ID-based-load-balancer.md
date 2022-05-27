@@ -153,12 +153,12 @@ Encrypted coaps without "DTLS connection ID" is also only load-balance using the
 ### `cf-browser` in `californium.tools`
 
 The `cf-browser` in `californium.tools` - branch "main" is updated to use DTLS with connection ID since version 2.0.x.
-[californium.tools](https://github.com/eclipse/californium.tools)
+[californium.tools - cf-browser](https://github.com/eclipse/californium.tools/tree/main/cf-browser)
 
-The 2.6.0 build of the tools is deployed in the eclipse maven repository and could be downloaded
-[cf-browser-2.6.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/2.6.0/cf-browser-2.6.0.jar)
+The 3.5.0 build of the tools is deployed in the eclipse maven repository and could be downloaded
+[cf-browser-3.5.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-browser/3.5.0/cf-browser-3.5.0.jar)
 
-Start that using `java -jar cf-browser-2.6.0.jar`.
+Start that using `java -jar cf-browser-3.5.0.jar`.
 
 If GET for the root node is executed, the description contains the node id. Other request are also valid.
 If you pause after a DTLS request for more than the timeout, you may check, that neither the ipvs has connections left nor the DNAT.
@@ -182,5 +182,5 @@ If your using an other java version or the guide didn't work for you, try an oth
 For openjdk 11 it's required to install openjfx separately. To start the used modules `javafx.controls` and `javafx.fxml` needs to be provided. For Ubuntu 18.04 that is achieved by
 
 ```
-java --module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml -jar cf-browser-2.6.0.jar
+java --module-path /usr/share/openjfx/lib --add-modules javafx.controls,javafx.fxml -jar cf-browser-3.5.0.jar
 ```
