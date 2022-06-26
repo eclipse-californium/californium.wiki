@@ -56,8 +56,6 @@ Using the current numbers of [Shodan/coap](https://www.shodan.io/search?query=co
 Really interesting numbers.
 148 Gbps / 5,700 = 25Mbps per peer.
 
-[DDoS Attack Vectors Live or Die](https://www.netscout.com/blog/asert/ddos-attack-vectors-live-or-die):
-
 [www.brighttalk.com/webcast](https://www.brighttalk.com/webcast)
 
 There "NETSCOUT Threat Intelligence Report 2H 2019".
