@@ -82,7 +82,6 @@ A common ClientHello is about 150-200 bytes. That would result in in a flight wi
 
 RFC7641 may benefit from using SAV (Source Address Validation) in order to provide protection against such kinds of DoS attacks.
 
-
 [NetScout - DDoS Threat Landscape - Russia](https://www.netscout.com/blog/asert/ddos-threat-landscape-russia?utm_source=netscout&utm_medium=social_organic&utm_content=blog_post&utm_campaign=asert)
 
 The "Attack Duration Analysis" indicates, that about 70% of the attack takes not longer than 10 minutes.
@@ -93,7 +92,7 @@ The "DDoS Attack Vector Analysis" doesn't list CoAP at all.
 
 > Direct-path attacks are gaining in popularity. Adversaries inundated organizations with TCP- and UDP-based floods, otherwise known as direct-path or nonspoofed attacks. 
 
-FMPOV, just preventing outgoing amplification is not enough. It's also important to get effective protection for incoming malicious traffic, as [DTLS 1.2 based firewall](https://github.com/eclipse/californium/wiki/DTLS-1.2-based-firewall) 
+FMPOV, just preventing outgoing amplification is not enough. It's also important to get effective protection for incoming malicious traffic, as [DTLS 1.2 based firewall](DTLS-1.2-based-firewall) 
 
 ## April 2022
 
