@@ -241,13 +241,20 @@ sudo systemctl disable cali
 
 ## Apply jar updates
 
-Move the updated californium.jar into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination
+Once you built your updated jar, that must be copied into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination.
+First copy it into the admin's home on machine, e.g.:
 
 ```
-sudo mv cf-plugtest-server-???.jar /home/cali/cf-plugtest-server-update.jar
+scp <your.jar> <user>@<host>:cf-plugtest-server-update.jar
 ```
 
-Restart the service
+and then login to that machine and  move it there to the destination with
+
+```
+sudo mv cf-plugtest-server-update.jar /home/cali/cf-plugtest-server-update.jar
+```
+
+Finally, restart the service
 
 ```
 sudo systemctl restart cali
