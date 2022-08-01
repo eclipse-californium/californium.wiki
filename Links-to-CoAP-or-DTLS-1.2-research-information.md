@@ -51,6 +51,10 @@ Focus on the usage of protocol-translating gateways and hops (coap2coap-proxies)
 
 [NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=DTLS&search_type=all)
 
+[NIST database of known Californium vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=Californium&search_type=all)
+
+[NIST database of known tinyDtls vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=tinydtls&search_type=all)
+
 [CISA UDP-Based Amplification Attacks](https://www.cisa.gov/uscert/ncas/alerts/TA14-017A)
 
 ["the coap protocol is the next big thing for ddos attacks"](https://www.zdnet.com/article/the-coap-protocol-is-the-next-big-thing-for-ddos-attacks/)
