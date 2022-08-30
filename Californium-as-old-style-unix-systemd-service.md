@@ -49,7 +49,7 @@ For a systemd service it's a good practice, to run it as "no root, no login user
 sudo adduser --system --home /home/cali --disabled-login cali
 ```
  
-([Download template to copy lines from](https://github.com/eclipse/californium/raw/main/demo-apps/cf-unix-setup/src/main/resources/install.sh) )
+([Download template to copy lines from](https://github.com/eclipse/californium/raw/main/demo-apps/cf-unix-setup/scripts/install.sh) )
 
 Check, if "/home/cali" have been created successfully.
 Now move the californium.jar into the "/home/cali" folder using "cf-plugtest-server-update.jar" as destination
