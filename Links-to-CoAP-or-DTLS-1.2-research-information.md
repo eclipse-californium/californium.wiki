@@ -82,10 +82,20 @@ The references seems to refer to the same threat. FMPOV a good one is [NETSCOUT,
 
 [Lucky 13, 2013 - Slides](https://www.ietf.org/proceedings/89/slides/slides-89-irtfopen-1.pdf)
 
-[Lucky 13, 2013 - Details and Mitigation ](http://www.ieee-security.org/TC/SP2013/papers/4977a526.pdf)
+[Lucky 13, 2013 - Details and Mitigation](http://www.ieee-security.org/TC/SP2013/papers/4977a526.pdf)
 
-[Lucky 13, 2018 - Pseudo Constant Time Implementations of TLS
-Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
+[Lucky 13, 2018 - Pseudo Constant Time Implementations of TLS Are Only Pseudo Secure](https://eprint.iacr.org/2018/747.pdf)
+
+[Plaintext-Recovery Attacks Against Datagram TLS](https://www.isg.rhul.ac.uk/~kp/dtls.pdf)
+
+Lucky 13 affects both TLS and DTLS. 
+
+Generally, such a timing side-channel attack requires the processing time of crypto functions.
+Using java makes it much harder to get such timing signals with a  useful quality. Especially,
+if executed in a multi-core/multi-processor platform as common for servers the times vary a lot.
+If the server is used for communication with other peers, also common for CoAP, useful timing
+signals will be even harder. Using resilient cipher suites helps also to overcome the threat.
+For lucky 13, that means use CCM or GCM variants instead of the CBC.
 
 [This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
 
