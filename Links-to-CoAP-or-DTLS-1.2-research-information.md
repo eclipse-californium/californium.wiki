@@ -92,9 +92,11 @@ Lucky 13 affects both TLS and DTLS.
 
 Generally, such a timing side-channel attack requires the processing time of crypto functions.
 Using java makes it much harder to get such timing signals with a  useful quality. Especially,
-if executed in a multi-core/multi-processor platform as common for servers the times vary a lot.
-If the server is used for communication with other peers, also common for CoAP, useful timing
-signals will be even harder. Using resilient cipher suites helps also to overcome the threat.
+if executed in a multi-core/multi-processor platform as common for servers the times vary from
+run to run a lot. If the server is used for communication with other peers, also common for CoAP,
+useful timing signals will be even harder. Using resilient cipher suites helps also to overcome
+that threat.
+
 For lucky 13, that means use CCM or GCM variants instead of the CBC.
 
 [This POODLE Bites: Exploiting The SSL 3.0 Fallback](https://www.openssl.org/~bodo/ssl-poodle.pdf)
