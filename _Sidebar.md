@@ -2,7 +2,7 @@
 
 # Resources
 
-[Education - Course - Tutorials](Education---Course---Tutorials)
+[Education - Courses - Tutorials](Education---Courses---Tutorials)
 
 [Links to research information about CoAP and DTLS 1.2](Links-to-CoAP-or-DTLS-1.2-research-information)
 
