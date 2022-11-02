@@ -1,3 +1,9 @@
+Oracle Java Magazine
+
+[Introducing the Constrained Application Protocol (CoAP) for Java](https://blogs.oracle.com/javamagazine/post/java-coap-constrained-application-protocol-introduction)
+
+[Advanced topics for using the Constrained Application Protocol (CoAP)](https://blogs.oracle.com/javamagazine/post/java-coap-constrained-application-protocol-advanced)
+
 Nordic Semiconductor DevAcademy:
 
 [Cellular IoT fundamentals](https://academy.nordicsemi.com/courses/cellular-iot-fundamentals/)
