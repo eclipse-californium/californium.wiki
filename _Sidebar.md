@@ -23,3 +23,5 @@
 [DTLS 1.2 connection ID bypassing NATs](DTLS-1.2-connection-ID-bypassing-NATs)
 
 [DTLS 1.2 connection ID based load balancer](DTLS-1.2-connection-ID-based-load-balancer)
+
+[CoAP over TCP - RFC 8323 ](CoAP-over-TCP)
