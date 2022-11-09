@@ -1,7 +1,7 @@
 **Californium** currently have an experimental and incomplete implementation of [CoAP (Constrained Application Protocol) over TCP, TLS, and WebSockets - RFC8323](https://datatracker.ietf.org/doc/html/rfc8323)
 
 The current implementation is based on [TCP connector](https://github.com/eclipse-californium/californium/tree/main/element-connector-tcp-netty) based on [Netty 4.x](https://netty.io/index.html).  
-The idea about having a TCP connector based on [JDK only was raised by the past](https://github.com/eclipse-californium/californium/issues/1488#issuecomment-758536033) but there is nothing like this for now.
+The idea about having a Client TCP connector based on [JDK only was raised by the past](https://github.com/eclipse-californium/californium/issues/1488#issuecomment-758536033) but there is nothing like this for now.
 
 Here is an attempt to list already implemented and missing features.  
 A minimal viable feature should probably implement all mandatory feature.
@@ -22,7 +22,7 @@ A minimal viable feature should probably implement all mandatory feature.
 | Abort Messages : [Bad-CSM-Option](https://datatracker.ietf.org/doc/html/rfc8323#section-5.6) |  | :x: | |
 | [Block-Wise Transfer](https://datatracker.ietf.org/doc/html/rfc8323#section-6) | | :heavy_check_mark: |  |
 | Block-Wise Transfer : [BERT Option](https://datatracker.ietf.org/doc/html/rfc8323#section-6) | | :heavy_check_mark: | |
-| [Observing Resource](https://datatracker.ietf.org/doc/html/rfc8323#section-7) | | :heavy_check_mark: | |
+| [Observing Resource](https://datatracker.ietf.org/doc/html/rfc8323#section-7) | | :construction:  | Partially implemented, missing :<br> _"If the client observes one or more resources over a reliable transport, then the CoAP server ... MUST remove all entries associated with the client endpoint from the lists of observers when the connection either times out or is closed."_ |
 
 # CoAP over TLS over TCP
 
@@ -32,7 +32,8 @@ A minimal viable feature should probably implement all mandatory feature.
 | [RawPublicKey](https://datatracker.ietf.org/doc/html/rfc8323#section-9.1) | :heavy_check_mark: | :question: | _"PreSharedKey", **"RawPublicKey"**, or "Certificate" is mandatory to implement for the TLS binding, depending on the credential type used with the device. <br> A device compliant with the profile in this section MUST implement `TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8` and follow the guidance from [this section.](https://datatracker.ietf.org/doc/html/rfc7925#section-4.3)._ |
 | [Certificate](https://datatracker.ietf.org/doc/html/rfc8323#section-9.1) | :heavy_check_mark: | :question: |_"PreSharedKey", "RawPublicKey", or **"Certificate"** is mandatory to implement for the TLS binding, depending on the credential type used with the device. <br> A device compliant with the profile in this section MUST implement `TLS_ECDHE_ECDSA_WITH_AES_128_CCM_8` and follow the guidance from [this section](https://datatracker.ietf.org/doc/html/rfc7925#section-4.4)._  |
 
-Note about CCM_8 mandatory cipher suite, there is [discussions](https://mailarchive.ietf.org/arch/msg/core/WnRInwF-j0uZmLggFh37ySljnwE/) to know if it should be deprecated or not. 
+Note about CCM_8 mandatory cipher suite, there is [discussions](https://mailarchive.ietf.org/arch/msg/core/WnRInwF-j0uZmLggFh37ySljnwE/) to know if it should be deprecated or not.   
+So a first minimal viable feature could start with cipher suites supported by JDK/netty (see [#1488-comment](https://github.com/eclipse-californium/californium/issues/1488#issuecomment-1307606810)).
 
 # CoAP over WebSocket 
 
