@@ -13,7 +13,7 @@ A minimal viable feature should probably implement all mandatory feature.
 | [Message Format](https://datatracker.ietf.org/doc/html/rfc8323#section-3.2) | :heavy_check_mark: | :heavy_check_mark: | |
 | [Capabilities and Settings Messages](https://datatracker.ietf.org/doc/html/rfc8323#section-5.3) |:heavy_check_mark: | :x: | From [3.3 .Message Transmission ](https://datatracker.ietf.org/doc/html/rfc8323#section-3.3) : <br> _Once a Transport Connection is established, each endpoint MUST send a CSM (see [Section 5.3](https://datatracker.ietf.org/doc/html/rfc8323#section-5.3)) as its first message on the connection. ...<br> ... Endpoints MUST treat a missing or invalid CSM as a connection error and abort the connection (see [Section 5.6](https://datatracker.ietf.org/doc/html/rfc8323#section-5.6))._ |
 | [Keep Alive](https://datatracker.ietf.org/doc/html/rfc8323#section-3.4) |  | :question: | A minimal viable feature should at least ignore Keep Alive |
-| [Ping/Pong](https://datatracker.ietf.org/doc/html/rfc8323#section-5.4) | :heavy_check_mark: | :question: | A minimal viable feature should at least answer to Ping with a Pong |
+| [Ping/Pong](https://datatracker.ietf.org/doc/html/rfc8323#section-5.4) | :heavy_check_mark: | :x: | A minimal viable feature should at least answer to Ping with a Pong |
 | Ping/Pong : [Custody Option](https://datatracker.ietf.org/doc/html/rfc8323#section-5.4.1) | | :x: | |
 | [Release Messages](https://datatracker.ietf.org/doc/html/rfc8323#section-5.5) |  | :x: | |
 | Release Messages : [Alternative-Address Option](https://datatracker.ietf.org/doc/html/rfc8323#section-5.5) | | :x: | |
