@@ -15,3 +15,9 @@ Jonathan Beri (Golioth)
 Matthias Kovatsch, Julien Vermillard
 
 [Hands-on with CoAP](https://docs.google.com/presentation/d/1dDZ7VTdjBZxnqcIt6qoX742d6dHbzap-D_H8Frf3LRE/edit#slide=id.p)
+
+Ed Harmoush, Practical Networking (youtube)
+
+[Practical TLS](https://www.youtube.com/playlist?list=PLIFyRwBY_4bTwRX__Zn4-letrtpSj1mzY)
+
+
