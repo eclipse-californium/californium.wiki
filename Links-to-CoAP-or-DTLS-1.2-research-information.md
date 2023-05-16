@@ -128,7 +128,7 @@ Very popular IoT search engine. Free and advanced plans. Offers APIs for automat
 
 [Shadowserver - CoAP Report](https://www.shadowserver.org/news/accessible-coap-report-scanning-for-exposed-constrained-application-protocol-services/)
 
-[Shadowserver - CoAP Scan](https://dashboard.shadowserver.org/statistics/combined/map/?map_type=std&day=2022-10-12&source=scan%2Bscan6&tag=coap&geo=all&data_set=count&scale=log).
+[Shadowserver - CoAP Scan](https://dashboard.shadowserver.org/statistics/combined/map/?map_type=std&day=2023-05-01&source=scan%2Bscan6&tag=coap&geo=all&data_set=count&scale=log).
 
 ### Own basic research
 
