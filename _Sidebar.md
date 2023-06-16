@@ -10,6 +10,8 @@
 
 # Installation
 
+[Cal](https://Californium---running-the-sandbox-local-for-integration-tests)
+
 [Californium as old style unix systemd service](Californium-as-old-style-unix-systemd-service)
 
 [Californium as k8s service](Californium-as-k8s-service)
