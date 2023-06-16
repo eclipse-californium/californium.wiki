@@ -1,4 +1,4 @@
-# Californium - running the sandbox local for integration tests
+# Californium - running the sandbox locally for integration tests
 
 Sometimes it's required to have access to more detailed logs in order to locate an fix interoperability issues.
 
