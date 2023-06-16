@@ -65,7 +65,7 @@ Create a "logback.xml" file using this template:
 and start the server using:
 
 ```
-java -Dlogback.configurationFile=logback.xml -jar cf-plugtest-server-3.8.0.jar
+java -Dlogback.configurationFile=./logback.xml -jar cf-plugtest-server-3.8.0.jar
 ```
 
 That writes all DEBUG messages to the console. That may be too much now. So select, what you need. That requires some knowledge about the internal organization of Californium.
