@@ -10,7 +10,7 @@
 
 # Installation
 
-[Californium - running the sandbox local for integration tests](Californium---running-the-sandbox-local-for-integration-tests)
+[Californium - running the sandbox locally for integration tests](Californium---running-the-sandbox-locally-for-integration-tests)
 
 [Californium as old style unix systemd service](Californium-as-old-style-unix-systemd-service)
 
