@@ -19,7 +19,7 @@ After that, a folder is prepared and the Californium jar together with adjusted 
 ```
 RUN mkdir /opt/app
 COPY ./service/build ./CaliforniumReceivetest3.properties /opt/app/
-COPY ./target/cf-extplugtest-server-3.0.0.jar /opt/app/cf-extplugtest-server.jar
+COPY ./target/cf-extplugtest-server-3.11.0.jar /opt/app/cf-extplugtest-server.jar
 ```
 
 Then define the network interface:
@@ -62,7 +62,7 @@ assuming, the current directory contains the `CaliforniumReceivetest3.properties
 > docker images
 
 REPOSITORY                TAG           IMAGE ID       CREATED              SIZE
-cf-extserver-jdk11-slim   3.1.0.3       c0d6a1759bb1   About a minute ago   234MB
+cf-extserver-jdk11-slim   3.11.0.3      c0d6a1759bb1   About a minute ago   234MB
 openjdk                   11-jre-slim   8f0967480f22   13 days ago          228MB
 
 ```
@@ -227,15 +227,15 @@ Now the container image is pushed in the cloud-registry, the k8s deployment requ
 > kubectl patch statefulset cf-extserver-a --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/image", "value":"<cloud-registry>/cf-extserver-jdk11-slim"}]'
 ```
 
-The downside of this approach occurs during development, you may push a new image on the already used `tag`, but other components may have cached an other image with that `tag`. Even, if the `tag` uses also a version, e.g. "<cloud-registry>/cf-extserver-jdk11-slim:3.0.0.<n>", that may get accidentally  reused and ends up in hard to find errors. Therefore it's more reliable to use the `digest` than the `tag`.
+The downside of this approach occurs during development, you may push a new image on the already used `tag`, but other components may have cached an other image with that `tag`. Even, if the `tag` uses also a version, e.g. "<cloud-registry>/cf-extserver-jdk11-slim:3.11.0.<n>", that may get accidentally  reused and ends up in hard to find errors. Therefore it's more reliable to use the `digest` than the `tag`.
 
 ```
-> docker pull <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
+> docker pull <cloud-registry>/cf-extserver-jdk11-slim:3.11.0.3
 
 3.0.0.3: Pulling from cf-extserver-jdk11-slim
 Digest: sha256:735f6b401ab66cc74cd351508e72bd4b06029850dfdd8574483be55660918a9a
-Status: Image is up to date for <cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
-<cloud-registry>/cf-extserver-jdk11-slim:3.0.0.3
+Status: Image is up to date for <cloud-registry>/cf-extserver-jdk11-slim:3.11.0.3
+<cloud-registry>/cf-extserver-jdk11-slim:3.11.0.3
 ```
 
 and so 
@@ -406,10 +406,10 @@ Using a namespace comes also with the benefit, to delete all just be deleting th
 A few clouds are still not supporting an UDP load-balancer. And some no IPv6 inbound traffic for k8s.
 Californium started some time ago a small utility, the [cf-nat](https://github.com/eclipse/californium/tree/main/cf-utils/cf-nat), which was extended recently, to help to overcome that for a short term and for test purpose.
 
-It could be downloaded from [Eclipse Repository - cf-nat](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-nat/3.0.0/cf-nat-3.0.0.jar). The utility can solve both, the missing  UDP load-balacner and translating IPv6 to IPv4. It uses source-Nating and is therefore limitied in the number of concurrent clients (while concurrent si then defined by the NAT timeout for entries, default 30s).
+It could be downloaded from [Eclipse Repository - cf-nat](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-nat/3.11.0/cf-nat-3.11.0.jar). The utility can solve both, the missing UDP load-balancer and translating IPv6 to IPv4. It uses source-Nating and is therefore limited in the number of concurrent clients (while "concurrent" is then defined by the NAT timeout for entries, default 30s).
 
 ```
-java -jar cf-nat-3.0.0.jar [<local-ipv6-address>]:5784 <local-ipv4-address>:5784 -- node1.coap.cluster:5784 node2.coap.cluster:5784 node3.coap.cluster:5784 -x
+java -jar cf-nat-3.11.0.jar [<local-ipv6-address>]:5784 <local-ipv4-address>:5784 -- node1.coap.cluster:5784 node2.coap.cluster:5784 node3.coap.cluster:5784 -x
 ```
  
 Using a [unix-systemd-service](https://github.com/eclipse/californium/wiki/Californium-as-old-style-unix-systemd-service) will then provide the "availability".
