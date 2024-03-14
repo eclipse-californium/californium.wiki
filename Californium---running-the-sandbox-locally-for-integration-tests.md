@@ -26,17 +26,17 @@ The variant and version may vary, but usually all from java "1.7" on will do it 
 sudo apt install openjdk-17-jre-headless
 ```
 
-Check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.8.0). The [cf-plugtest-server-3.8.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.8.0/cf-plugtest-server-3.8.0.jar) is also available for download.
+Check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.11.0). The [cf-plugtest-server-3.11.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.11.0/cf-plugtest-server-3.11.0.jar) is also available for download.
 
 ## Run it
 
 Start the server by executing  
 
 ```
-java -jar cf-plugtest-server-3.8.0.jar
+java -jar cf-plugtest-server-3.11.0.jar
 ```
  
-in a command-line-terminal in the folder, the  `cf-plugtest-server-3.8.0.jar` was downloaded. The first start creates a `logs`-folder and a `CaliforniumPlugtest3.properties`, which may be edited,  if a special configuration or feature should be tested.
+in a command-line-terminal in the folder, the  `cf-plugtest-server-3.11.0.jar` was downloaded. The first start creates a `logs`-folder and a `CaliforniumPlugtest3.properties`, which may be edited,  if a special configuration or feature should be tested.
 
 If the common logging configuration provides already the information you need, your done. 
 
@@ -65,7 +65,7 @@ Create a "logback.xml" file using this template:
 and start the server using:
 
 ```
-java -Dlogback.configurationFile=./logback.xml -jar cf-plugtest-server-3.8.0.jar
+java -Dlogback.configurationFile=./logback.xml -jar cf-plugtest-server-3.11.0.jar
 ```
 
 That writes all DEBUG messages to the console. That may be too much now. So select, what you need. That requires some knowledge about the internal organization of Californium.
