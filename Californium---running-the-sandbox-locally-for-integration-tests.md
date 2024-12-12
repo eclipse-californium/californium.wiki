@@ -6,7 +6,7 @@ One approach for that is to run the sandbox on your own PC
 
 ## Requirements
 
-Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.7". in the meantime, I mainly use "java 11" and "java 17". The installation of that Java depends on your OS. Some came with an already installed java. Therefore first check, if it's already install executing 
+Though Californium is implemented in java without own UI, you need a Java Runtime Environment, headless. The Java Development Kit will do it naturally as well and none headless also. The minimum required version is "1.8". in the meantime, I mainly use "java 11" and "java 17". The installation of that Java depends on your OS. Some came with an already installed java. Therefore first check, if it's already install executing 
 
 ```
 java -version
@@ -20,23 +20,23 @@ OpenJDK Runtime Environment (build 17.0.7+7-Ubuntu-0ubuntu120.04)
 OpenJDK 64-Bit Server VM (build 17.0.7+7-Ubuntu-0ubuntu120.04, mixed mode, sharing)
 ```
 
-The variant and version may vary, but usually all from java "1.7" on will do it and all variants (jre or jdk, maybe headless) will work. If the command fails, you need to install it. How that is done, depends on your OS. For Ubuntu 20-04 LTS (or newer) try:
+The variant and version may vary, but usually all from java "1.8" on will do it and all variants (jre or jdk, maybe headless) will work. If the command fails, you need to install it. How that is done, depends on your OS. For Ubuntu 20-04 LTS (or newer) try:
 
 ```
 sudo apt install openjdk-17-jre-headless
 ```
 
-Check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 3.11.0). The [cf-plugtest-server-3.11.0.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/3.11.0/cf-plugtest-server-3.11.0.jar) is also available for download.
+Check the result again with `java -version`. If that's done, then copy your californium.jar to the host. If you want to run the cf-plugtest-server, it's the "<californium>/demo-apps/run/cf-plugtest-server-???.jar" (replace the ??? with the version your using, e.g. 4.0.0-M2). The [cf-plugtest-server-4.0.0-M2.jar](https://repo.eclipse.org/content/repositories/californium-releases/org/eclipse/californium/cf-plugtest-server/4.0.0-M2/cf-plugtest-server-4.0.0-M2.jar) is also available for download.
 
 ## Run it
 
 Start the server by executing  
 
 ```
-java -jar cf-plugtest-server-3.11.0.jar
+java -jar cf-plugtest-server-4.0.0-M2.jar
 ```
  
-in a command-line-terminal in the folder, the  `cf-plugtest-server-3.11.0.jar` was downloaded. The first start creates a `logs`-folder and a `CaliforniumPlugtest3.properties`, which may be edited,  if a special configuration or feature should be tested.
+in a command-line-terminal in the folder, the  `cf-plugtest-server-4.0.0-M2.jar` was downloaded. The first start creates a `logs`-folder and a `CaliforniumPlugtest3.properties`, which may be edited,  if a special configuration or feature should be tested.
 
 If the common logging configuration provides already the information you need, your done. 
 
@@ -65,7 +65,7 @@ Create a "logback.xml" file using this template:
 and start the server using:
 
 ```
-java -Dlogback.configurationFile=./logback.xml -jar cf-plugtest-server-3.11.0.jar
+java -Dlogback.configurationFile=./logback.xml -jar cf-plugtest-server-4.0.0-M2.jar
 ```
 
 That writes all DEBUG messages to the console. That may be too much now. So select, what you need. That requires some knowledge about the internal organization of Californium.
