@@ -132,7 +132,8 @@ To use it, enable it in the "Californium3.properties" using
 # Default: false
 DTLS.TLSKEYLOG_FILE=logs/sslkeylogs.log
 ```  
-The also add that file to the Wireshark TLS settings: 
+
+Then also add that file to the Wireshark TLS settings: 
 
 ![WireShark - Settings - Protocol - TLS](https://github.com/user-attachments/assets/57d60e1c-0187-434b-a3cd-439906883e60)
 
