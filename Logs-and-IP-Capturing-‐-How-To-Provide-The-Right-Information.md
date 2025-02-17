@@ -120,6 +120,24 @@ Enter the value of the (secret) `Pre-Shared  Key` there in hexadecimal, e.g. "73
 
 This works only for basic PSK cipher suites,  for `ECDHE` based ones, as `TLS_ECDHE_PSK_WITH_AES_128_CCM_SHA256`, this doesn't work. 
 
+### Decrypt messages using the TLSKEYLOG File
+
+Californium 4.0.0-M3 introduces support for [draft-ietf-tls-keylogfile - The SSLKEYLOGFILE Format for TLS](https://tlswg.org/sslkeylogfile/draft-ietf-tls-keylogfile.html). That enables to decrypt  message also for ECDHE cipher suite and doesn't require to know the used PSK secret.
+
+To use it, enable it in the "Californium3.properties" using
+
+```  
+# Enable TLSKEYLOG_FILE. The file contains sensitive keys for encryption!
+# Use it with reasonable care!
+# Default: false
+DTLS.TLSKEYLOG_FILE=logs/sslkeylogs.log
+```  
+The also add that file to the Wireshark TLS settings: 
+
+![WireShark - Settings - Protocol - TLS](https://github.com/user-attachments/assets/57d60e1c-0187-434b-a3cd-439906883e60)
+
+With that, the traffic to and from Californium will be decrypted.
+
 ### Decode As ... DTLS or CoAP on non-standard ports
 
 UDP traffic for port 5683 get automatically decoded as CoAP, and on port 5684 as DTLS. If you need to use other ports, e.g. 5784, you must configure wireshark to decode  the packages. Either use the "Decode As ..." context menu (right mouse button) of the message,  or via menu bar "Analyze -> Decode As ..-",  or via hotkeys "Ctrl+Shift+U".
