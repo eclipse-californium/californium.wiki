@@ -1,5 +1,7 @@
 # Links to research information about CoAP or DTLS 1.2
 
+**Please note:** the links are external resources and may change from time to time. If you find a stale or invalid one, please report that with an issue or e-mail. Thanks in advance.
+
 ## General
 
 ### IETF / core-wg
@@ -47,13 +49,13 @@ Focus on the usage of protocol-translating gateways and hops (coap2coap-proxies)
 
 ## Security - DTLS / CoAP
 
-[NIST database of known CoAP vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=CoAP&search_type=all)
+[NIST database of known CoAP vulnerabilities](https://nvd.nist.gov/vuln/search#/nvd/home?keyword=coap&resultType=records)
 
-[NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=DTLS&search_type=all)
+[NIST database of known DTLS vulnerabilities](https://nvd.nist.gov/vuln/search#/nvd/home?keyword=dtls&resultType=records)
 
-[NIST database of known Californium vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=Californium&search_type=all)
+[NIST database of known Californium vulnerabilities](https://nvd.nist.gov/vuln/search#/nvd/home?keyword=californium&resultType=records)
 
-[NIST database of known tinyDtls vulnerabilities](https://nvd.nist.gov/vuln/search/results?form_type=Basic&results_type=overview&query=tinydtls&search_type=all)
+[NIST database of known tinyDtls vulnerabilities](https://nvd.nist.gov/vuln/search#/nvd/home?keyword=tinydtls&resultType=records)
 
 [CISA UDP-Based Amplification Attacks](https://www.cisa.gov/uscert/ncas/alerts/TA14-017A)
 
